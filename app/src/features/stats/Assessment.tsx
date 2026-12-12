@@ -8,6 +8,7 @@ import { Chip, type IconName } from "../../lib/icons";
 import { fmtDuration } from "../../lib/time";
 import { percentile, zScore } from "../growth/percentile";
 import { weightAssessment } from "./weightAssessment";
+import { FEVER_SOURCE, feverVerdict } from "./fever";
 
 /**
  * "Her şey yolunda mı?" — son 24 saat / 7 gün ve tartılar, yaşa göre yayımlanmış eşiklerle karşılaştırılır.
@@ -26,7 +27,7 @@ const SOURCES: Record<string, string> = {
   AAP_WEIGHT: "AAP / WHO: doğumdan sonra %7-10'a kadar kayıp normal, 10-14. günde doğum kilosuna dönüş; sonra ilk 4-6 ay 140-200 g/hafta (20-30 g/gün).",
   WHO: "WHO Child Growth Standards (2006): persentil ve z-skor.",
   NSF: "National Sleep Foundation (2015): 0-3 ay 14-17 sa, 4-11 ay 12-15 sa (uygun aralık; 11-19 / 10-18 kabul edilebilir).",
-  AAP_FEVER: "AAP HealthyChildren.org — Fever: <3 ay ≥38,0 °C (rektal) hemen hekim; 3-6 ay ≥38,3 °C; >6 ay ≥38,9 °C ya da genel durum kötü.",
+  AAP_FEVER: FEVER_SOURCE,
   SB_DVIT: "Sağlık Bakanlığı: 15. günden 1 yaşına kadar her gün 400 IU D vitamini.",
   TND: "Türk Neonatoloji Derneği, Yenidoğan Sarılıklarında Yaklaşım, İzlem ve Tedavi Rehberi: taburculuk yaşına göre 72/96/120. saat kontrol; term >2 hafta uzamış sarılık; açık kaka + koyu idrar → kolestaz.",
   TAIWAN: "Kaka rengi kartı (Tayvan Ulusal Tarama, Japonya): soluk/kil rengi → biliyer atrezi şüphesi, 60 gün içinde tanı kritik.",
@@ -148,10 +149,9 @@ export default function Assessment({ baby }: { baby: Baby }) {
   if (temps.length) {
     const hi = temps.reduce((a, b) => (b.tempC! > a.tempC! ? b : a));
     const lo = temps.reduce((a, b) => (b.tempC! < a.tempC! ? b : a));
-    const th = ageMonths < 3 ? 38.0 : ageMonths < 6 ? 38.3 : 38.9;
-    const status: Status = hi.tempC! >= th || lo.tempC! < 36.0 ? "dikkat" : hi.tempC! >= 37.5 ? "izle" : "iyi";
-    rows.push({ icon: "thermometer", tone: "danger", title: "Ateş (24 sa)", value: `${hi.tempC?.toFixed(1)} °C en yüksek`, status, src: "AAP_FEVER",
-      note: status === "dikkat" ? (lo.tempC! < 36 ? "36 °C altı: yenidoğanda hipotermi de acildir" : `${ageMonths < 3 ? "3 aydan küçükte ≥ 38,0 °C: hemen hekim/acil" : `bu yaşta ≥ ${th} °C: hekime başvur`}`) : `eşik ${th} °C (rektal); koltuk altı ölçümü ~0,5 °C düşük okur` });
+    // Eşikler tek yerde (fever.ts): Bilgi kartlarıyla aynı tabloyu kullanır.
+    const v = feverVerdict(ageMonths, hi.tempC!, lo.tempC!);
+    rows.push({ icon: "thermometer", tone: "danger", title: "Ateş (24 sa)", value: `${hi.tempC?.toFixed(1)} °C en yüksek`, status: v.status, src: "AAP_FEVER", note: v.note });
   }
 
   const dikkat = rows.filter((r) => r.status === "dikkat").length;
