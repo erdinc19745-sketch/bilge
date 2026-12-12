@@ -8,6 +8,7 @@ Codex (PC-B) ve Claude (PC-A) aynı repoda paralel çalışır: biri yazarken di
 Canlı sürüm iPhone'da gerçek kullanımda — **kırmayan, küçük, doğrulanmış adımlar.**
 
 ## Tamamlananlar
+- [x] Aşı kartı doğrulandı (PDF 200 dpi görüntüye çevrilip gözle okundu): 10 aşı satırı kodla birebir eşleşiyor; Hep-B 2-3. doz altılı karma içinde, rotavirüs ulusal takvimde yok. Kaynak kütüğü kuruldu: kaynaklar/KAYNAK-KUTUGU.md (hangi kural -> hangi belge -> son doğrulama -> kontrol sıklığı) (d2ba59e, claude, 12 Ara 2026)
 - [x] Sağlık denetimi düzeltmeleri + eklemeler: sarılıkta bilirubin yönlendirmesi, D vitamini 1. gün, ateş ölçüm yolu, kilo kalibrasyonu (WHO velocity), K vitamini, demir/prematüre notu, araç koltuğu, aşı-ateş notu (0da63c6, 9e83b37)
 - [x] Hesap ve tüm verileri silme (mağaza şartı) — DataReset içinde, 3 onay + yedek uyarısı (claude, 12 Ara 2026)
 - [x] Sadeleştirme 2-4 + kritik düzeltmeler (claude, 12 Ara 2026): senkron inmeden bebek formu kilitlendi (ikinci defter hatası); Durdur/Ertele bekleyen push salvosunu iptal ediyor, ön planda bildirim sessiz, salvo tek etiket; /api/takvim imzalı anahtar ister (+/api/takvim-anahtar); gider defteri + "bu gece nöbetçi" + Anlaşılmayanlar listesi kaldırıldı; Ayarlar "Gelişmiş" altında toplandı; sesli kayıt düğmelerle aynı kuralları uyguluyor; gece ekranına Çiş+Kaka. Commit 2f6ed50, d97268f, f9cf5b1, cfed7c6, 650532e. 127 test.
@@ -27,7 +28,8 @@ Canlı sürüm iPhone'da gerçek kullanımda — **kırmayan, küçük, doğrula
 - [x] Repo iki PC'ye açıldı, kural/görev dosyaları eklendi (commit `e4ff50b`, claude, 19 Eyl 2026)
 
 ## Sıradaki adım
-- [ ] Doğrulanamayanlar: SB aşı kartında Hep-B 2. doz (1. ay?) ve rotavirüs — resmî PDF'e elle bakılmalı (kaynaklar/sb-asi-karti-2026.pdf)
+- [ ] **YILLIK (1 Eylül sonrası):** Bakanlık aşı takvimini kontrol et (asi.saglik.gov.tr); yöntem ve kütük: kaynaklar/KAYNAK-KUTUGU.md
+- [ ] Kütükteki açık işler: ek gıda kartında WHO/ESPGHAN atıf ayrımı, EPDS "10-12 sınır" ve madde 10 kuralının kaynağı
 - [ ] KULLANICI: Vercel deploy + GitHub push (aşağıdaki her şey yayına çıksın), sonra iPhone'larda yeni ad için simgeyi yenile ve takvim aboneliğini yeniden kur
 - [ ] Kalan sadeleştirme: kayıt yolları için tek applyAction katmanı (?act= ve AddPast hâlâ onay/çift doz kurallarını atlıyor)
 - [ ] Mağaza öncesi: gizlilik politikası + KVKK aydınlatma metni (avukat) — ekran ve bağlantı yeri hazır edilecek
