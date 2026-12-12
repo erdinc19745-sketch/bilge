@@ -8,6 +8,7 @@ import Family from "./Family";
 import NotifySettings from "../notify/NotifySettings";
 import LayoutSettings from "./LayoutSettings";
 import DataReset from "./DataReset";
+import Privacy from "./Privacy";
 import { getThemePref, setThemePref, type ThemePref } from "../../lib/theme";
 import { CONFIRM_LABEL, getConfirmPrefs, setConfirmPref, type ConfirmKey } from "../../lib/confirm";
 import { Icon } from "../../lib/icons";
@@ -181,6 +182,8 @@ export default function Settings() {
       {baby && !demoMode && <NotifySettings baby={baby} />}
 
       {baby && !demoMode && <Family />}
+
+      {baby && <Privacy />}
 
       {/* Günlük kullanılmayan ayarlar: ekranı dolduruyordu, tek başlık altında toplandı */}
       {baby && (
