@@ -22,19 +22,28 @@ export const BLOCK_LABEL: Record<Block, string> = {
   baba: "Gece nöbeti & giderler",
 };
 // "ses" artık blok değil: sesli kayıt Kayıt ekranındaki yüzen 🎤 düğmesinde (eski düzen kayıtlarından süzülür)
-const DEFAULT_ORDER: Block[] = ["gelisim", "emzirme", "biberon", "sagma", "bez", "uyku", "ates-dvit", "sarilik", "belirti", "ilaclar", "olcum", "aktivite", "ekgida", "bilgi", "uykusesi", "ailedurum", "anne", "baba"];
+const DEFAULT_ORDER: Block[] = ["emzirme", "biberon", "bez", "uyku", "sagma", "uykusesi", "ates-dvit", "belirti", "ilaclar", "olcum", "sarilik", "gelisim", "aktivite", "ekgida", "bilgi", "ailedurum", "anne", "baba"];
 const KEY = "bilge.layout";
 
 /** Kayıt ekranı bölmeleri: gece 3'te sadece "Hızlı" görünür; diğerleri bir dokunuş uzakta */
-export type Segment = "hizli" | "bakim" | "aile";
-export const SEGMENT_LABEL: Record<Segment, string> = { hizli: "Hızlı", bakim: "Bakım", aile: "Aile" };
+export type Segment = "hizli" | "saglik" | "aile";
+export const SEGMENT_LABEL: Record<Segment, string> = { hizli: "Hızlı", saglik: "Sağlık", aile: "Aile" };
 export const SEGMENT_OF: Record<Block, Segment> = {
-  emzirme: "hizli", biberon: "hizli", bez: "hizli", uyku: "hizli", "ates-dvit": "hizli", ses: "hizli",
-  sarilik: "bakim", ilaclar: "bakim", olcum: "bakim", sagma: "bakim", ekgida: "bakim", gelisim: "bakim", uykusesi: "bakim", bilgi: "bakim",
-  anne: "aile", baba: "aile", ailedurum: "aile", belirti: "bakim", aktivite: "bakim",
+  // Hızlı: gece 3'te lazım olanlar
+  emzirme: "hizli", biberon: "hizli", sagma: "hizli", bez: "hizli", uyku: "hizli", uykusesi: "hizli", ses: "hizli",
+  // Sağlık: ateş, belirti, ilaç, ölçüm, sarılık, gelişim — "bebeğin durumu" tek yerde
+  "ates-dvit": "saglik", belirti: "saglik", ilaclar: "saglik", olcum: "saglik", sarilik: "saglik",
+  gelisim: "saglik", aktivite: "saglik", ekgida: "saglik", bilgi: "saglik",
+  anne: "aile", baba: "aile", ailedurum: "aile",
 };
 const SEG_KEY = "bilge.segment";
-export const getSegment = (): Segment => { try { return (localStorage.getItem(SEG_KEY) as Segment) || "hizli"; } catch { return "hizli"; } };
+export const getSegment = (): Segment => {
+  try {
+    const v = localStorage.getItem(SEG_KEY);
+    if (v === "bakim") return "saglik"; // eski ad: telefonda kayıtlı seçim bozulmasın
+    return (v as Segment) || "hizli";
+  } catch { return "hizli"; }
+};
 export const setSegment = (s: Segment) => { try { localStorage.setItem(SEG_KEY, s); } catch { /* */ } };
 
 export interface Layout { order: Block[]; hidden: Block[]; show?: Block[] }

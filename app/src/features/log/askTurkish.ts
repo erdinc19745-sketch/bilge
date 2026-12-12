@@ -101,7 +101,7 @@ export function answerQuestion(raw: string, ctx: AskCtx): string | null {
   // --- kilo / boy ---
   if (hit(t, ["kilo", "tartı", "gram", "boy", "baş çevresi"])) {
     const m = [...(ctx.measurements ?? [])].sort((a, b) => b.at - a.at)[0];
-    if (!m) return "Ölçüm kaydı yok (Bakım → Ölçüm).";
+    if (!m) return "Ölçüm kaydı yok (Sağlık → Ölçüm).";
     const parts = [m.weightG ? `${(m.weightG / 1000).toFixed(2)} kg` : "", m.lengthCm ? `${m.lengthCm} cm` : "", m.headCm ? `baş ${m.headCm} cm` : ""].filter(Boolean);
     return `Son ölçüm ${new Date(m.at).toLocaleDateString("tr-TR", { day: "numeric", month: "short" })}: ${parts.join(", ")}.`;
   }

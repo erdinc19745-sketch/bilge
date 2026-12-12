@@ -10,6 +10,7 @@ import { seriesColors } from "../../lib/theme";
 const Report = lazy(() => import("../report/Report"));
 import Assessment from "./Assessment";
 import SleepHeatmap from "./SleepHeatmap";
+import MorningCard from "../log/MorningCard";
 
 export default function Weekly() {
   const from = startOfDay(subDays(Date.now(), 7)).getTime();
@@ -18,27 +19,45 @@ export default function Weekly() {
   const heatEvents = useLiveQuery(() => db.events.where("start").aboveOrEqual(from14).toArray(), [from14]) ?? [];
   const [table, setTable] = useState(false);
   const [report, setReport] = useState(false);
+  // Tek "Özet": bugünün durumu, haftanın eğilimi ve hekim raporu aynı sekmede
+  const [view, setView] = useState<"bugun" | "hafta">("bugun");
   const baby = useLiveQuery(() => db.baby.get("me"));
   const C = seriesColors(); // temaya göre doğrulanmış palet (koyu/açık ayrı adımlar)
   const days = summarize(events, Date.now());
   const n = Math.max(1, days.filter((d) => d.feeds + d.diapers + d.sleepMin > 0).length);
   const avg = (f: (d: (typeof days)[number]) => number) => days.reduce((s, d) => s + f(d), 0) / n;
 
+  const head = (
+    <>
+      {report && baby && <Suspense fallback={null}><Report baby={baby} onClose={() => setReport(false)} /></Suspense>}
+      <div className="seg" role="tablist">
+        <span className="seg-ind" style={{ transform: `translateX(calc(${view === "bugun" ? 0 : 1} * (100% + 4px)))` }} aria-hidden />
+        <button role="tab" aria-selected={view === "bugun"} className={view === "bugun" ? "on" : ""} onClick={() => setView("bugun")}>Bugün</button>
+        <button role="tab" aria-selected={view === "hafta"} className={view === "hafta" ? "on" : ""} onClick={() => setView("hafta")}>Hafta</button>
+        <button role="tab" aria-selected={false} onClick={() => setReport(true)}>Rapor</button>
+      </div>
+    </>
+  );
+
   if (events.length === 0) return (
     <div className="flex flex-col gap-4 pt-1">
+      {head}
       {baby && <Assessment baby={baby} />}
       <p className="muted text-center pt-4 text-sm">Son 7 günde kayıt yok — Kayıt sekmesinden başla.</p>
     </div>
   );
 
+  if (view === "bugun") return (
+    <div className="flex flex-col gap-4 pt-1">
+      {head}
+      {baby && <Assessment baby={baby} />}
+      <MorningCard recent={events} always />
+    </div>
+  );
+
   return (
     <div className="flex flex-col gap-4 pt-1">
-      {report && baby && <Suspense fallback={null}><Report baby={baby} onClose={() => setReport(false)} /></Suspense>}
-      {baby && <Assessment baby={baby} />}
-      <button className="btn btn-accent flex items-center justify-center gap-2" style={{ minHeight: 52 }} onClick={() => setReport(true)}>
-        🩺 Aile hekimi raporu
-        <span className="text-xs font-normal opacity-80">yazdır / paylaş</span>
-      </button>
+      {head}
       {/* ---- Öne çıkan sayılar ---- */}
       <div className="grid grid-cols-2 gap-2">
         <Tile label="Günde beslenme" value={avg((d) => d.feeds).toFixed(1)} sub="ortalama, 7 gün" />

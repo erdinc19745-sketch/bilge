@@ -23,13 +23,11 @@ import SolidsBlock from "../solids/SolidsBlock";
 import { computeStock } from "../milk/milk";
 import { Icon } from "../../lib/icons";
 import { confirmIfNeeded } from "../../lib/confirm";
-import MorningCard from "./MorningCard";
 import AdjustCard, { type Adjust } from "./AdjustCard";
 import VaccineCard from "../calendar/VaccineCard";
 import FamilyStatus from "../father/FamilyStatus";
 import SymptomBlock from "../care/SymptomBlock";
 import ActivityBlock from "../care/ActivityBlock";
-const Report = lazy(() => import("../report/Report"));
 
 /**
  * Gece modu kayıt ekranı.
@@ -111,7 +109,6 @@ export default function QuickLog() {
   const [bottleKind, setBottleKind] = useState<"sut" | "mama">("sut");
   const [motherOpen, setMotherOpen] = useState(false);
   const [fatherOpen, setFatherOpen] = useState(false);
-  const [reportOpen, setReportOpen] = useState(false);
   const [measureOpen, setMeasureOpen] = useState(false);
   const lastMeasure = useLiveQuery(() => db.measurements.orderBy("at").last(), []);
   const stockMl = computeStock(recent).totalMl;
@@ -326,10 +323,8 @@ export default function QuickLog() {
     aktivite: <ActivityBlock recent={recent} lit={lit} onDone={done} />,
     ailedurum: baby ? (
       <>
+        {/* Gece özeti ve hekim raporu Özet sekmesinde: aynı şeyi iki yerde göstermiyoruz */}
         <FamilyStatus recent={recent} />
-        <MorningCard recent={recent} always />
-        <ActionTile k="rapor" lit={lit} icon="stethoscope" tone="accent" title="Aile hekimi raporu" sub="son 7 gün tek sayfa · yazdır / WhatsApp" right={<Icon name="chevronRight" size={18} />} onTap={() => setReportOpen(true)} />
-        {reportOpen && <Suspense fallback={null}><Report baby={baby} onClose={() => setReportOpen(false)} /></Suspense>}
       </>
     ) : null,
     uykusesi: <Suspense fallback={null}><WhiteNoise /></Suspense>,
@@ -365,7 +360,6 @@ export default function QuickLog() {
       {segment === "hizli" && (
         <>
           <StatusPanel baby={baby} recent={recent} />
-          <MorningCard recent={recent} />
           {baby && <VaccineCard baby={baby} onFever={() => { setFeverOpen(true); }} />}
           <BackupNudge />
           <div className="text-xs muted -mb-1 flex justify-between px-1">
