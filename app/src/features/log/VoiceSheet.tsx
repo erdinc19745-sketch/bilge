@@ -88,7 +88,11 @@ export async function applyParsed(p: Parsed): Promise<{ label: string; undo?: ()
  * "sağdan 15 dakika emdi ve kaka yaptı" gibi birden çok komut tek cümlede olabilir.
  * Kutu hep DOM'da durur: iOS klavyeyi yalnız dokunuş sırasında odaklanan kutu için açar.
  */
-export default function VoiceSheet({ onSaved }: { onSaved: (label: string, undo?: () => Promise<void>) => void }) {
+/**
+ * @param offsetBottom Yüzen düğmenin alt kenardan uzaklığı (px). Gündüz ekranında alt menünün üstü (76),
+ * gece ekranında düğme bloğunun üstü — oradaki büyük düğmeleri örtmesin diye çağıran belirler.
+ */
+export default function VoiceSheet({ onSaved, offsetBottom = 76 }: { onSaved: (label: string, undo?: () => Promise<void>) => void; offsetBottom?: number }) {
   const [open, setOpen] = useState(false);
   const [text, setText] = useState("");
   const [results, setResults] = useState<Parsed[]>([]);
@@ -174,7 +178,7 @@ export default function VoiceSheet({ onSaved }: { onSaved: (label: string, undo?
       {!open && (
         <button
           className="fixed z-30 rounded-full flex items-center justify-center shadow-lg"
-          style={{ right: 16, bottom: "calc(env(safe-area-inset-bottom) + 76px)", width: 58, height: 58, background: "var(--accent)", color: "var(--on-accent)" }}
+          style={{ right: 16, bottom: `calc(env(safe-area-inset-bottom) + ${offsetBottom}px)`, width: 58, height: 58, background: "var(--accent)", color: "var(--on-accent)" }}
           aria-label="Sesle kayıt" onClick={openSheet}
         >
           <Icon name="mic" size={26} />
@@ -224,13 +228,13 @@ export default function VoiceSheet({ onSaved }: { onSaved: (label: string, undo?
           <>
             <div className="flex gap-1.5 overflow-x-auto -mx-1 px-1 pb-0.5">
               {PARSER_EXAMPLES.map((ex) => (
-                <button key={ex} className="text-[11px] px-2 py-1 rounded-lg whitespace-nowrap muted" style={{ background: "var(--card-2)" }} onClick={() => analyze(ex)}>{ex}</button>
+                <button key={ex} className="text-xs px-3 rounded-lg whitespace-nowrap muted" style={{ background: "var(--card-2)", minHeight: 40 }} onClick={() => analyze(ex)}>{ex}</button>
               ))}
             </div>
             <div className="flex gap-1.5 overflow-x-auto -mx-1 px-1 pb-0.5">
               <span className="text-[11px] muted self-center shrink-0">Sor:</span>
               {ASK_EXAMPLES.map((ex) => (
-                <button key={ex} className="text-[11px] px-2 py-1 rounded-lg whitespace-nowrap" style={{ background: "color-mix(in srgb, var(--accent) 12%, var(--card-2))", color: "var(--accent)" }} onClick={() => analyze(ex)}>{ex}</button>
+                <button key={ex} className="text-xs px-3 rounded-lg whitespace-nowrap" style={{ background: "color-mix(in srgb, var(--accent) 12%, var(--card-2))", color: "var(--accent)", minHeight: 40 }} onClick={() => analyze(ex)}>{ex}</button>
               ))}
             </div>
           </>

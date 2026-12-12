@@ -345,7 +345,7 @@ export default function QuickLog() {
   };
 
   return (
-    <div className="flex flex-col gap-3 pt-1" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
+    <div className="flex flex-col gap-3 pt-1 pb-24" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
       {/* ---- Bölme seçici: kayan yastık; sağa/sola kaydırarak da geçilir ---- */}
       <div className="seg" role="tablist">
         <span className="seg-ind" style={{ transform: `translateX(calc(${SEGS.indexOf(segment)} * (100% + 4px)))` }} aria-hidden />

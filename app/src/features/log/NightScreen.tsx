@@ -108,7 +108,7 @@ export default function NightScreen({ onExit }: { onExit: () => void }) {
         </div>
       </div>
 
-      <VoiceSheet onSaved={(label, undo) => done(label, undo)} />
+      <VoiceSheet offsetBottom={330} onSaved={(label, undo) => done(label, undo)} />
     </div>
   );
 }

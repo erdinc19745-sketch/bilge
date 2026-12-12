@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
-import { startOfDay } from "date-fns";
+import { format, parse, startOfDay } from "date-fns";
+import { tr } from "date-fns/locale";
 import { db } from "../../db/db";
 import type { BabyEvent } from "../../db/types";
 import { fmtDay, fmtDuration, fmtTime } from "../../lib/time";
@@ -17,6 +18,16 @@ export default function Timeline() {
   const [editing, setEditing] = useState<BabyEvent | null>(null);
   const [adding, setAdding] = useState(false);
   const [addedMsg, setAddedMsg] = useState("");
+  const [jumpMsg, setJumpMsg] = useState("");
+
+  /** Tarih seçilince o günün başlığına kaydırır; o gün kayıt yoksa söyler (uzun listede aşağı kaydırmaya son) */
+  const jumpTo = (value: string) => {
+    if (!value) return;
+    const day = startOfDay(parse(value, "yyyy-MM-dd", new Date())).getTime();
+    const el = document.getElementById(`gun-${day}`);
+    if (el) { el.scrollIntoView({ behavior: "smooth", block: "start" }); setJumpMsg(""); }
+    else setJumpMsg(`${format(day, "d MMMM yyyy", { locale: tr })}: kayıt yok (ya da listede değil).`);
+  };
   const [filter, setFilter] = useState<"hepsi" | "beslenme" | "uyku" | "bez" | "diger">("hepsi");
   const match = (e: BabyEvent) =>
     filter === "hepsi" ? true
@@ -43,17 +54,22 @@ export default function Timeline() {
     <div className="flex flex-col gap-4 pt-1">
       <div className="flex gap-2 overflow-x-auto -mx-4 px-4 pb-1">
         {FILTERS.map((f) => (
-          <button key={f.id} className={`btn text-sm px-3 whitespace-nowrap ${filter === f.id ? "btn-accent" : ""}`} style={{ minHeight: 36 }} onClick={() => setFilter(f.id)}>
+          <button key={f.id} className={`btn text-sm px-3 whitespace-nowrap ${filter === f.id ? "btn-accent" : ""}`} style={{ minHeight: 44 }} onClick={() => setFilter(f.id)}>
             {f.label}
           </button>
         ))}
-        <button className="btn text-sm px-3 whitespace-nowrap flex items-center gap-1" style={{ minHeight: 36, marginLeft: "auto" }} onClick={() => setAdding(true)} aria-label="Geçmişe kayıt ekle">
-          <Icon name="plus" size={16} /> Geçmiş
+        <label className="btn text-sm px-3 whitespace-nowrap flex items-center gap-1 relative" style={{ minHeight: 44, marginLeft: "auto" }}>
+          <Icon name="calendar" size={16} /> Güne git
+          <input type="date" className="absolute inset-0 opacity-0" max={format(Date.now(), "yyyy-MM-dd")} onChange={(e) => jumpTo(e.target.value)} />
+        </label>
+        <button className="btn text-sm px-3 whitespace-nowrap flex items-center gap-1" style={{ minHeight: 44 }} onClick={() => setAdding(true)} aria-label="Geçmişe kayıt ekle">
+          <Icon name="plus" size={16} /> Ekle
         </button>
       </div>
+      {jumpMsg && <p className="text-xs muted -mt-2">{jumpMsg}</p>}
       {addedMsg && <p className="text-xs muted -mt-2">{addedMsg}</p>}
       {[...groups.entries()].map(([day, list]) => (
-        <section key={day}>
+        <section key={day} id={`gun-${day}`} style={{ scrollMarginTop: 8 }}>
           <h2 className="text-sm font-semibold muted mb-1 flex justify-between sticky top-0 z-[5] py-1 -mx-4 px-4 bar-glass">
             <span>{fmtDay(day)}</span>
             <span className="font-normal">{daySummary(list)}</span>
