@@ -31,13 +31,11 @@ Canlı sürüm iPhone'da gerçek kullanımda — **kırmayan, küçük, doğrula
 - [x] Repo iki PC'ye açıldı, kural/görev dosyaları eklendi (commit `e4ff50b`, claude, 19 Eyl 2026)
 
 ## Sıradaki adım
+- [ ] KULLANICI: yeni commitler için `npx vercel build --prod --yes` + `npx vercel deploy --prebuilt --prod --yes`, sonra `git push`
+- [ ] KULLANICI (iPhone'da dene): ilaç PRN erken doz uyarısı, sarılık kartı saat hesabı, kilo değerlendirmesi, gece ekranı "İkisi", Şerit "Güne git"
 - [ ] **YILLIK (1 Eylül sonrası):** Bakanlık aşı takvimini kontrol et (asi.saglik.gov.tr); yöntem ve kütük: kaynaklar/KAYNAK-KUTUGU.md
-- [ ] KULLANICI: Vercel deploy + GitHub push (aşağıdaki her şey yayına çıksın), sonra iPhone'larda yeni ad için simgeyi yenile ve takvim aboneliğini yeniden kur
-- [ ] Mağaza öncesi: gizlilik politikası + KVKK aydınlatma metni (AVUKAT yazacak). Uygulama içindeki "Verilerin nerede?" bölümü veri akışını anlatıyor, avukata girdi olarak verilebilir
-- [ ] kullanıcı: Vercel deploy + GitHub push (ad değişikliği canlıya çıksın)
-- [ ] kullanıcı: iPhone ana ekran simgesini yenile — ÖNCE Ayarlar→Yedek al, sonra eski simgeyi sil, siteyi tekrar Ana Ekrana Ekle, aile kodunu gir (iOS simgeyi silince site verisini de silebilir; bulut yeniden iner)
-- [ ] mağaza: Play "medical" sınıfı netleştirilecek (kurumsal hesap + D-U-N-S gerekir mi) — araştırma md §24
-- [ ] kullanıcı test eder (iPhone): ilaç PRN uyarısı, sarılık saati, kilo değerlendirmesi
+- [ ] Mağaza öncesi: gizlilik politikası + KVKK aydınlatma metni (AVUKAT yazacak; uygulamadaki "Verilerin nerede?" bölümü avukata girdi olarak verilebilir)
+- [ ] Mağaza öncesi: Google Play'in bu uygulamayı "medical" sayıp saymadığı netleşmeli (kurumsal hesap + D-U-N-S gerekir mi) — araştırma md §24
 
 ## Adaylar
 (kalan yok)
