@@ -8,6 +8,9 @@ Codex (PC-B) ve Claude (PC-A) aynı repoda paralel çalışır: biri yazarken di
 Canlı sürüm iPhone'da gerçek kullanımda — **kırmayan, küçük, doğrulanmış adımlar.**
 
 ## Tamamlananlar
+- [x] Kayıt yolları eşitlendi: URL kısayolu da "memede uyudu" kuralını uyguluyor ve D vitamini çift dozunu reddediyor (d944663)
+- [x] "Verilerin nerede?" bölümü (Ayarlar): verinin nerede durduğu, EPDS'in telefondan çıkmadığı, dikte sesinin Apple'a gittiği, bildirimde ne taşındığı, silme yolu (387b470)
+- [x] Ek gıda ve EPDS atıfları düzeltildi: her madde kendi kurumuyla (WHO / ESPGHAN / AAP); kaynaksız yaygınlık sayısı ve "10-12 sınır" iddiası kaldırıldı (d986615)
 - [x] Aşı kartı doğrulandı (PDF 200 dpi görüntüye çevrilip gözle okundu): 10 aşı satırı kodla birebir eşleşiyor; Hep-B 2-3. doz altılı karma içinde, rotavirüs ulusal takvimde yok. Kaynak kütüğü kuruldu: kaynaklar/KAYNAK-KUTUGU.md (hangi kural -> hangi belge -> son doğrulama -> kontrol sıklığı) (d2ba59e, claude, 12 Ara 2026)
 - [x] Sağlık denetimi düzeltmeleri + eklemeler: sarılıkta bilirubin yönlendirmesi, D vitamini 1. gün, ateş ölçüm yolu, kilo kalibrasyonu (WHO velocity), K vitamini, demir/prematüre notu, araç koltuğu, aşı-ateş notu (0da63c6, 9e83b37)
 - [x] Hesap ve tüm verileri silme (mağaza şartı) — DataReset içinde, 3 onay + yedek uyarısı (claude, 12 Ara 2026)
@@ -29,10 +32,8 @@ Canlı sürüm iPhone'da gerçek kullanımda — **kırmayan, küçük, doğrula
 
 ## Sıradaki adım
 - [ ] **YILLIK (1 Eylül sonrası):** Bakanlık aşı takvimini kontrol et (asi.saglik.gov.tr); yöntem ve kütük: kaynaklar/KAYNAK-KUTUGU.md
-- [ ] Kütükteki açık işler: ek gıda kartında WHO/ESPGHAN atıf ayrımı, EPDS "10-12 sınır" ve madde 10 kuralının kaynağı
 - [ ] KULLANICI: Vercel deploy + GitHub push (aşağıdaki her şey yayına çıksın), sonra iPhone'larda yeni ad için simgeyi yenile ve takvim aboneliğini yeniden kur
-- [ ] Kalan sadeleştirme: kayıt yolları için tek applyAction katmanı (?act= ve AddPast hâlâ onay/çift doz kurallarını atlıyor)
-- [ ] Mağaza öncesi: gizlilik politikası + KVKK aydınlatma metni (avukat) — ekran ve bağlantı yeri hazır edilecek
+- [ ] Mağaza öncesi: gizlilik politikası + KVKK aydınlatma metni (AVUKAT yazacak). Uygulama içindeki "Verilerin nerede?" bölümü veri akışını anlatıyor, avukata girdi olarak verilebilir
 - [ ] kullanıcı: Vercel deploy + GitHub push (ad değişikliği canlıya çıksın)
 - [ ] kullanıcı: iPhone ana ekran simgesini yenile — ÖNCE Ayarlar→Yedek al, sonra eski simgeyi sil, siteyi tekrar Ana Ekrana Ekle, aile kodunu gir (iOS simgeyi silince site verisini de silebilir; bulut yeniden iner)
 - [ ] mağaza: Play "medical" sınıfı netleştirilecek (kurumsal hesap + D-U-N-S gerekir mi) — araştırma md §24
