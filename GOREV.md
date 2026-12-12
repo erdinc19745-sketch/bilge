@@ -8,6 +8,8 @@ Codex (PC-B) ve Claude (PC-A) aynı repoda paralel çalışır: biri yazarken di
 Canlı sürüm iPhone'da gerçek kullanımda — **kırmayan, küçük, doğrulanmış adımlar.**
 
 ## Tamamlananlar
+- [x] Sağlık denetimi düzeltmeleri + eklemeler: sarılıkta bilirubin yönlendirmesi, D vitamini 1. gün, ateş ölçüm yolu, kilo kalibrasyonu (WHO velocity), K vitamini, demir/prematüre notu, araç koltuğu, aşı-ateş notu (0da63c6, 9e83b37)
+- [x] Hesap ve tüm verileri silme (mağaza şartı) — DataReset içinde, 3 onay + yedek uyarısı (claude, 12 Ara 2026)
 - [x] Sadeleştirme 2-4 + kritik düzeltmeler (claude, 12 Ara 2026): senkron inmeden bebek formu kilitlendi (ikinci defter hatası); Durdur/Ertele bekleyen push salvosunu iptal ediyor, ön planda bildirim sessiz, salvo tek etiket; /api/takvim imzalı anahtar ister (+/api/takvim-anahtar); gider defteri + "bu gece nöbetçi" + Anlaşılmayanlar listesi kaldırıldı; Ayarlar "Gelişmiş" altında toplandı; sesli kayıt düğmelerle aynı kuralları uyguluyor; gece ekranına Çiş+Kaka. Commit 2f6ed50, d97268f, f9cf5b1, cfed7c6, 650532e. 127 test.
 - [x] Sadeleştirme 1 — ekran sayısı: Kayıt bölmeleri Hızlı/**Sağlık**/Aile (ateş, belirti, ilaç, ölçüm, sarılık, gelişim, aktivite tek yerde); Özet sekmesi [Bugün][Hafta][Rapor] oldu, "Gece özeti" Hızlı'dan ve Aile'den kalkıp Bugün'e taşındı (claude, 12 Ara 2026).
 - [x] Üç hata: ateş eşiği iki ekranda farklıydı → fever.ts tek tablo (d7e4aa3); oturum çerezi regex (7683504); bayat auto-wake bayrağı (eea6488) — 126 test (claude, 12 Ara 2026).
@@ -25,11 +27,10 @@ Canlı sürüm iPhone'da gerçek kullanımda — **kırmayan, küçük, doğrula
 - [x] Repo iki PC'ye açıldı, kural/görev dosyaları eklendi (commit `e4ff50b`, claude, 19 Eyl 2026)
 
 ## Sıradaki adım
-- [ ] Sağlık denetiminden kalan eklemeler: K vitamini (doğumda 1 mg İM — SB protokolü), demir profilaksisi 4. aydan (SB/AAP), araç koltuğu kartı (AAP), aşı sonrası ateş notu (NG143), CCHD/işitme taraması sorusu
 - [ ] Doğrulanamayanlar: SB aşı kartında Hep-B 2. doz (1. ay?) ve rotavirüs — resmî PDF'e elle bakılmalı (kaynaklar/sb-asi-karti-2026.pdf)
 - [ ] KULLANICI: Vercel deploy + GitHub push (aşağıdaki her şey yayına çıksın), sonra iPhone'larda yeni ad için simgeyi yenile ve takvim aboneliğini yeniden kur
 - [ ] Kalan sadeleştirme: kayıt yolları için tek applyAction katmanı (?act= ve AddPast hâlâ onay/çift doz kurallarını atlıyor)
-- [ ] Mağaza öncesi: gizlilik politikası + KVKK aydınlatma + uygulama içinden hesap/veri silme
+- [ ] Mağaza öncesi: gizlilik politikası + KVKK aydınlatma metni (avukat) — ekran ve bağlantı yeri hazır edilecek
 - [ ] kullanıcı: Vercel deploy + GitHub push (ad değişikliği canlıya çıksın)
 - [ ] kullanıcı: iPhone ana ekran simgesini yenile — ÖNCE Ayarlar→Yedek al, sonra eski simgeyi sil, siteyi tekrar Ana Ekrana Ekle, aile kodunu gir (iOS simgeyi silince site verisini de silebilir; bulut yeniden iner)
 - [ ] mağaza: Play "medical" sınıfı netleştirilecek (kurumsal hesap + D-U-N-S gerekir mi) — araştırma md §24
