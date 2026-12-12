@@ -3,6 +3,7 @@ import { useLiveQuery } from "dexie-react-hooks";
 import { differenceInCalendarDays, format } from "date-fns";
 import { tr } from "date-fns/locale";
 import { db, markScheduleDone } from "../../db/db";
+import { refreshSession } from "../notify/reminders";
 import { Chip, type IconName } from "../../lib/icons";
 import { buildSchedule, KIND_LABEL, type ScheduleItem } from "./schedule";
 
@@ -57,9 +58,15 @@ export default function Calendar() {
   };
 
   // iPhone Takvimi aboneliği: webcal:// → Takvim uygulaması "Abone ol" sorar, sonra kendi alarmlarını kurar
-  const subscribe = () => {
+  const subscribe = async () => {
     const p = new URLSearchParams({ d: baby.birthDate, n: baby.name });
     if (baby.dvitTime) p.set("dv", baby.dvitTime);
+    // Beslenme/ilaç hatırlatmaları sağlık verisi: adrese imzalı anahtar eklenmeden sunucu onları vermez.
+    try {
+      const r = await fetch("/api/takvim-anahtar", { method: "POST" });
+      if (r.status === 401) { await refreshSession(); const r2 = await fetch("/api/takvim-anahtar", { method: "POST" }); if (r2.ok) p.set("t", (await r2.json()).token); }
+      else if (r.ok) p.set("t", (await r.json()).token);
+    } catch { /* anahtar alınamazsa aşı/izlem takvimine abone olunur */ }
     window.location.href = `webcal://${window.location.host}/api/takvim?${p}`;
   };
 

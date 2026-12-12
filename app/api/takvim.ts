@@ -2,6 +2,7 @@ import { APP_NAME } from "../src/lib/brand.js";
 import { addDays, addMonths, parseISO } from "date-fns";
 import { buildSchedule, KIND_LABEL } from "../src/features/calendar/schedule.js";
 import { readAll } from "./_lib/dexie.js";
+import { validCalendarToken } from "./_lib/session.js";
 
 /**
  * iPhone Takvimi aboneliği (webcal://.../api/takvim?d=YYYY-MM-DD&n=İsim&dv=HH:MM)
@@ -88,7 +89,9 @@ export default async function handler(req: Req, res: Res) {
 
   // Dinamik hatırlatmalar (beslenme, uzun uyku, D vit, ilaç dozu): buluttaki reminders tablosundan.
   // iPhone aboneliği yenilediğinde (15 dk-1 sa) takvime düşer; uygulama kapalıyken de Takvim alarmı çalar.
-  try {
+  // Bunlar ilaç adı ve dozu gibi sağlık verisi içerdiği için yalnız imzalı anahtarla verilir; anahtarsız
+  // istek yukarıdaki aşı/izlem takvimini alır (eski abonelikler çalışmaya devam eder).
+  if (validCalendarToken(req.query.t)) try {
     const rems = await readAll<{ kind: string; at: number }>("reminders");
     const meds = await readAll<{ id: string; name: string; dose?: string }>("meds");
     const LABEL: Record<string, string> = { feed: "Beslenme zamanı", sleep: "Uyku uzadı — beslenme için uyandır", dvit: "D vitamini verilmedi" };

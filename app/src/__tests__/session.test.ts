@@ -35,3 +35,17 @@ describe("hasValidSession", () => {
     expect(hasValidSession(`xbilge_session=${value().split("=")[1]}`)).toBe(false);
   });
 });
+
+describe("validCalendarToken", () => {
+  it("doğru anahtarı kabul, yanlışı ve boşu reddeder", async () => {
+    const { makeCalendarToken, validCalendarToken } = await import("../../api/_lib/session");
+    const t = makeCalendarToken();
+    expect(t.length).toBeGreaterThan(10);
+    expect(validCalendarToken(t)).toBe(true);
+    expect(validCalendarToken([t])).toBe(true);
+    expect(validCalendarToken(undefined)).toBe(false);
+    expect(validCalendarToken("")).toBe(false);
+    expect(validCalendarToken(t + "x")).toBe(false);
+    expect(validCalendarToken(t.slice(0, -1) + (t.endsWith("a") ? "b" : "a"))).toBe(false);
+  });
+});
