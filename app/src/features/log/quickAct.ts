@@ -1,5 +1,6 @@
 import { addEvent, consumeAutoWake, db, endEvent, startEvent } from "../../db/db";
 import { parseTurkishMulti } from "./parseTurkish";
+import { fmtDuration } from "../../lib/time";
 import { applyParsed, askDb } from "./VoiceSheet";
 import { isQuestion } from "./askTurkish";
 
@@ -33,15 +34,27 @@ export async function runQuickAct(): Promise<string | null> {
     case "emzir-bitir":
       if (!runFeed) return "Devam eden emzirme yok";
       await endEvent(runFeed.id); return "Kısayol: emzirme bitti";
-    case "uyku":
+    case "uyku": {
       if (runSleep) return "Zaten uyuyor";
-      await startEvent("uyku"); return "Kısayol: uyku başladı";
+      // Düğmelerdeki kuralın aynısı: memede uyuduysa emzirme de biter
+      if (runFeed) await endEvent(runFeed.id);
+      await startEvent("uyku");
+      return runFeed ? "Kısayol: uyku başladı · emzirme bitti" : "Kısayol: uyku başladı";
+    }
     case "uyandi":
       if (!runSleep) return "Devam eden uyku yok";
       await endEvent(runSleep.id); return "Kısayol: uyandı";
     case "bez-islak": await addEvent({ type: "bez", start: Date.now(), diaper: "islak" }); return `Kısayol: çiş bezi${consumeAutoWake() ? " · uyandı" : ""}`;
     case "bez-kaka": await addEvent({ type: "bez", start: Date.now(), diaper: "kaka" }); return `Kısayol: kaka${consumeAutoWake() ? " · uyandı" : ""}`;
-    case "dvit": await addEvent({ type: "ilac", start: Date.now(), medName: "D vitamini" }); return "Kısayol: D vitamini";
+    case "dvit": {
+      // Düğmede çift doz uyarısı var; kısayolda onay penceresi açamadığımız için kaydetmeden uyarıyoruz
+      const sonDvit = recent.find((e) => e.type === "ilac" && e.medName === "D vitamini");
+      if (sonDvit && Date.now() - sonDvit.start < 20 * 3600_000) {
+        return `D vitamini ${fmtDuration(Date.now() - sonDvit.start)} önce zaten verilmiş — kaydedilmedi. Gerçekten ikinci doz verildiyse uygulamadan işaretle.`;
+      }
+      await addEvent({ type: "ilac", start: Date.now(), medName: "D vitamini" });
+      return "Kısayol: D vitamini";
+    }
     default: return null;
   }
 }
