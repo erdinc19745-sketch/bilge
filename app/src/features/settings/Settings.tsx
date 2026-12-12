@@ -27,6 +27,7 @@ export default function Settings() {
   const [msg, setMsg] = useState("");
   const [theme, setTheme] = useState<ThemePref>(getThemePref());
   const [confirms, setConfirms] = useState(getConfirmPrefs());
+  const [advanced, setAdvanced] = useState(false); // günlük kullanılmayan ayarlar katlı durur
 
   useEffect(() => {
     if (baby) {
@@ -181,10 +182,18 @@ export default function Settings() {
 
       {baby && !demoMode && <Family />}
 
-      {baby && <LayoutSettings />}
+      {/* Günlük kullanılmayan ayarlar: ekranı dolduruyordu, tek başlık altında toplandı */}
+      {baby && (
+        <button className="card flex items-center justify-between text-left" onClick={() => setAdvanced((v) => !v)} aria-expanded={advanced}>
+          <span className="font-semibold">Gelişmiş</span>
+          <span className="text-xs muted">{advanced ? "gizle ▲" : "düzen, onay, görünüm, yedek, sıfırla ▼"}</span>
+        </button>
+      )}
+      {baby && advanced && <LayoutSettings />}
+
 
       {baby && (
-        <section className="card flex flex-col gap-2">
+        <section className="card flex flex-col gap-2" hidden={!advanced}>
           <h2 className="font-semibold">Onay iste</h2>
           <p className="text-xs muted">Seçili işlemler kaydedilmeden önce "Evet" ister — yanlış dokunmayı önler. Diğerleri tek dokunuşla girer (6 sn Geri al her zaman var).</p>
           <div className="grid grid-cols-2 gap-2">
@@ -203,7 +212,7 @@ export default function Settings() {
       )}
 
       {baby && (
-        <section className="card flex flex-col gap-2">
+        <section className="card flex flex-col gap-2" hidden={!advanced}>
           <h2 className="font-semibold">Görünüm</h2>
           <div className="grid grid-cols-3 gap-2">
             {([["auto", "Otomatik"], ["dark", "Koyu"], ["light", "Açık"]] as [ThemePref, string][]).map(([v, l]) => (
@@ -217,7 +226,7 @@ export default function Settings() {
       )}
 
       {baby && (
-        <section className="card flex flex-col gap-2">
+        <section className="card flex flex-col gap-2" hidden={!advanced}>
           <h2 className="font-semibold">Yedek</h2>
           <p className="text-xs muted">
             Kayıtlar telefonda ve aile bulutunda durur. Ayda bir yedeği dosya olarak al (Dosyalar/iCloud'a kaydet; fotoğraflar hariç); gerekirse aynı dosyayla geri yükle.
@@ -234,7 +243,7 @@ export default function Settings() {
         </section>
       )}
 
-      {baby && <DataReset />}
+      {baby && advanced && <DataReset />}
 
       <p className="text-[10px] muted text-center pb-2">
         {APP_NAME} · sürüm {__BUILD__} · Tıbbi tavsiye değildir; eşikler Sağlık Bakanlığı / WHO / AAP / NICE kaynaklıdır (Özet → Değerlendirme → kaynaklar).
