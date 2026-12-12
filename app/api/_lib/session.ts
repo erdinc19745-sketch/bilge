@@ -15,7 +15,8 @@ export function makeSessionCookie(): string {
 
 export function hasValidSession(cookieHeader: string | string[] | undefined): boolean {
   const raw = Array.isArray(cookieHeader) ? cookieHeader.join(";") : cookieHeader ?? "";
-  const m = raw.match(new RegExp(`(?:^|;\s*)${NAME}=([^;]+)`));
+  // Şablon dizesinde "\s" kaçışı yenir ve desen ";s*" olurdu: başka bir çerez varken oturum görülmezdi.
+  const m = raw.match(new RegExp(`(?:^|;\\s*)${NAME}=([^;]+)`));
   if (!m || !secret()) return false;
   const [exp, sig] = m[1].split(".");
   if (!exp || !sig || Number(exp) < Date.now()) return false;
