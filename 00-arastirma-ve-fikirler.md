@@ -534,3 +534,41 @@ katmanıyla (3 kullanıcı) ikinci aileyi alma, 4. koltuktan itibaren Pro şart 
 **Sıradaki arayüz adayları:** liste görünümü (grafik okumak istemeyen için; Cradlewise'ın gerekçesi "gece yarısı kimse grafik
 okumak istemez") · uyanıklık süresi göstergesi + tahmini sonraki uyku · dinamik yazı tipi bağlama (`font: -apple-system-body`,
 alt elemanlarda rem) · alt sekme çubuğunda ölçülü cam etkisi (gece ekranında asla).
+
+## 27. Sağlık eşikleri kaynak denetimi (12 Aralık 2026)
+
+Ekrandaki her eşik kaynağıyla karşılaştırıldı. **Dört yanlış/yanıltıcı nokta bulundu ve düzeltildi** (commit 0da63c6):
+
+1. **Sarılık — yanıltıcı güvence.** TND rehberi madde 4: *"Sarılığın gözle değerlendirilmesi güvenilir değildir.
+   Sarı görünen bebekte bilirubin tayini yapılmalıdır."* Kart yüz/gövde sarılığında "gün ışığında günlük izle" diyordu
+   (= evde izle). Artık görülen her sarılık bilirubin ölçümüne yönlendiriyor; ilk 24 saatteki sarılık ayrıca
+   "aksi kanıtlanana kadar patolojik" uyarısı veriyor. (Yerel kaynak: tnd-yenidogan-sariligi-rehberi.txt sat. 655-660, 848-852)
+2. **D vitamini başlangıcı.** SB D Vitamini Uygulama Rehberi ilk günlerde başlatıyor ("2-3 hafta beklemeye gerek yoktur");
+   SB izlem protokolünde de 2. izlemde (ilk 48 saat) anneye D vitamini veriliyor (sat. 126). Bizde 15. gündü ve kaynak
+   metni bu gecikmeyi Bakanlığa atfediyordu. Takvim 1. güne alındı, kaynak metni düzeltildi, takvim testi güncellendi.
+3. **Ateş ölçüm yolu.** NICE NG143: 0-5 yaşta rektal/oral rutin kullanılmaz (4 haftadan küçükte elektronik koltuk altı,
+   sonrasında koltuk altı/kulak). Notumuz "rektal eşik, koltuk altı ~0,5 °C düşük okur" diyordu. Ayrıca 6 ay üstü için
+   "≥39 °C aynı gün hekim" kaynaksızdı; NICE'ın kendi uyarısı (derece tek başına ciddiyeti göstermez) yazıldı.
+4. **Kilo artışı — yanlış alarm.** Sabit hedefler (20/15/8/5 g/gün, %70 altı "dikkat") WHO kilo artış standardıyla
+   karşılaştırıldığında sağlıklı bebeklerin büyük bölümünü işaretliyordu: 5-6 ayda "dikkat" sınırı 10,5 g/gün ≈ **P35**.
+   Yeni kural (stats/weightGain.ts): "dikkat" yalnız gerçek kilo kaybında ya da WHO P3 altında; ortancanın altı "izle";
+   iki tartı arası en az 14 gün. WHO ortancaları bilgi olarak gösteriliyor (kız: ilk 3 ay ~24, 5-6 ay ~13, 8-9 ay ~9 g/gün).
+
+**Ayrıca düzeltilenler:** 3-6 ay "≥6 beslenme" eşiği kaldırıldı (yayımlanmış sayı yok; AAP 6. ayda 4-5 öğünden söz ediyor —
+eski kural 4-5 öğünle beslenen sağlıklı bebeği "izle" yapıyordu) · uyku toplamları NSF/AASM ile hizalandı (sleepWindow
+"≥14 sa" diyordu, normal bebeği kısa uyuyor gösteriyordu) · uyku penceresi artık ticari uygulamaya atıf yapmıyor ·
+kaka metni 4-6 hafta + AAP koşulları · yenidoğan tarama listesi açık uçlu yazıldı (program kapsamı değişiyor) ·
+schedule.ts başına "her yıl 1 Eylül'de kontrol et" notu.
+
+**Doğru çıkanlar:** ateş <3 ay ≥38 / 3-6 ay ≥39 (NG143 tablosu), hipotermi <36 (NG194), süt saklama (CDC: dolap 4 gün,
+dondurucu ideal 6 ay), sarılık kontrol saatleri 72/96/120 ve uzamış sarılık 14 gün (TND), EPDS kesme 13 (Aydın 2004,
+Türkçe geçerlik), güvenli uyku 10 kural (AAP 2022), ıslak bez gün eşikleri (AAP/SB).
+
+**Kaynaksız kalıp "genel öneri" diye etiketlenenler:** D vitamini "7 günde <5 gün" sayımı, ateş 37,5-37,9 "izle",
+uyku penceresi dakikaları, ek gıda hazır olma işaretleri.
+
+**Eklenmesi önerilenler (yapılmadı, GOREV.md'de):** K vitamini (doğumda 1 mg İM, SB protokolü), demir profilaksisi
+4. aydan (SB/AAP), araç koltuğu kartı (AAP), aşı sonrası ateş notu (NG143 1.2.12), CCHD/işitme taraması sorusu.
+
+**Doğrulanamayanlar:** SB aşı kartında Hep-B 2. dozu (1. ay?) ve rotavirüsün takvimdeki yeri — resmî PDF'e elle bakılmalı.
+2027 aşı takvimi için henüz duyuru yok (asi.saglik.gov.tr).

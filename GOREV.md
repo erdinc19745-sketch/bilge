@@ -25,6 +25,8 @@ Canlı sürüm iPhone'da gerçek kullanımda — **kırmayan, küçük, doğrula
 - [x] Repo iki PC'ye açıldı, kural/görev dosyaları eklendi (commit `e4ff50b`, claude, 19 Eyl 2026)
 
 ## Sıradaki adım
+- [ ] Sağlık denetiminden kalan eklemeler: K vitamini (doğumda 1 mg İM — SB protokolü), demir profilaksisi 4. aydan (SB/AAP), araç koltuğu kartı (AAP), aşı sonrası ateş notu (NG143), CCHD/işitme taraması sorusu
+- [ ] Doğrulanamayanlar: SB aşı kartında Hep-B 2. doz (1. ay?) ve rotavirüs — resmî PDF'e elle bakılmalı (kaynaklar/sb-asi-karti-2026.pdf)
 - [ ] KULLANICI: Vercel deploy + GitHub push (aşağıdaki her şey yayına çıksın), sonra iPhone'larda yeni ad için simgeyi yenile ve takvim aboneliğini yeniden kur
 - [ ] Kalan sadeleştirme: kayıt yolları için tek applyAction katmanı (?act= ve AddPast hâlâ onay/çift doz kurallarını atlıyor)
 - [ ] Mağaza öncesi: gizlilik politikası + KVKK aydınlatma + uygulama içinden hesap/veri silme
