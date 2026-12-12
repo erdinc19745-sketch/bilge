@@ -52,17 +52,17 @@ export default function SolidsBlock({ baby, recent, lit, onDone }: { baby: Baby;
           <div className="card slide-up flex flex-col gap-2 -mt-1 text-sm">
             <div className="font-semibold text-xs muted uppercase tracking-wide">Hazır olduğunun işaretleri (4'ü birlikte)</div>
             <ul className="flex flex-col gap-1">{READY.map((r, i) => <li key={i} className="flex gap-2"><span className="muted">•</span>{r}</li>)}</ul>
-            <div className="font-semibold text-xs muted uppercase tracking-wide pt-1">WHO 2023 — 7 öneri, kısaca</div>
+            <div className="font-semibold text-xs muted uppercase tracking-wide pt-1">Ek gıda — kısaca</div>
             <ul className="flex flex-col gap-1">
-              <li>• 6. ayda (180. gün) başla; 4. aydan önce asla, 6. aydan sonraya bırakma</li>
-              <li>• Emzirmeye 2 yaşa kadar devam</li>
-              <li>• <b>Et, balık ya da yumurta her gün</b> (demir ve çinko için); meyve-sebze her gün</li>
-              <li>• Şekerli içecek yok; şeker, tuz, trans yağ eklenmez; %100 meyve suyu bile önerilmez</li>
-              <li>• Yumurta ve yer fıstığını geciktirme: erken tanıtım alerjiyi azaltır (pürüzsüz, boğulma riski olmadan)</li>
-              <li>• "Devam sütü" gerekmez; 12. aydan sonra tam yağlı inek sütü olabilir</li>
-              <li>• Duyarlı besleme: açlık/tokluk işaretlerine bak, zorlama, ekranı kapat</li>
+              <li>• <b>WHO:</b> 6. ayda (180. gün) başla. <span className="muted">ESPGHAN/AAP ayrıca "4. aydan önce başlanmaz" der.</span></li>
+              <li>• <b>WHO:</b> emzirmeye 2 yaşa kadar devam</li>
+              <li>• <b>WHO:</b> et, balık ya da yumurta her gün (demir ve çinko için); meyve-sebze her gün</li>
+              <li>• <b>WHO:</b> şekerli içecek yok; şeker, tuz, trans yağ eklenmez; %100 meyve suyu sınırlandırılmalı <span className="muted">(AAP 12. aya kadar hiç vermemeyi önerir)</span></li>
+              <li>• <b>ESPGHAN/AAP:</b> yumurta ve yer fıstığını geciktirme — erken tanıtım alerjiyi azaltır (pürüzsüz, boğulma riski olmadan). <span className="muted">WHO bu konuda öneri vermiyor, yalnız geciktirmenin alerjiyi artırabileceğini not eder.</span></li>
+              <li>• <b>WHO:</b> "devam sütü" gerekmez; 12. aydan sonra tam yağlı inek sütü olabilir</li>
+              <li>• <b>WHO:</b> duyarlı besleme — açlık/tokluk işaretlerine bak, zorlama, ekranı kapat</li>
             </ul>
-            <p className="text-[10px] muted">Kaynak: WHO Guideline for complementary feeding of infants and young children 6–23 months (2023); AAP allergen erken tanıtım.</p>
+            <p className="text-[10px] muted">Kaynaklar: WHO Guideline for complementary feeding of infants and young children 6–23 months (2023). "4. aydan önce başlanmaz", alerjen erken tanıtımı ve meyve suyu yasağı WHO'da değil, ESPGHAN/AAP önerileridir. Hazır olma işaretleri AAP.</p>
           </div>
         )}
       </>

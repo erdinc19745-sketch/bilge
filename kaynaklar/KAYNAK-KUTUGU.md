@@ -53,8 +53,8 @@ python -c "import fitz; d=fitz.open('sb-asi-karti-2026.pdf'); [p.get_pixmap(dpi=
 | Güvenli uyku (10 kural + araç koltuğu) | `info/InfoCards.tsx` | AAP Safe Sleep 2022; araç koltuğu AAP/NHTSA (ikincil kaynaklarla doğrulandı) | **12 Ara 2026** | ✅ araç koltuğu eklendi |
 | Acil / kırmızı bayraklar | `info/InfoCards.tsx` | NICE NG194 öneri 1.4.9 | 14 Eyl 2026 | ✅ |
 | Anne sütü saklama (dolap 4 gün, dondurucu 6/12 ay) | `milk/milk.ts` | CDC Breast Milk Storage | 12 Ara 2026 | ✅ (ABM'nin 4-8 gün esnekliği bilerek yazılmadı) |
-| Ek gıda (6. ay, emzirmeye devam) | `solids/*` | WHO 2023 Complementary Feeding | 15 Eyl 2026 | ⚠️ "4 aydan önce asla" ve alerjen satırı WHO değil ESPGHAN/AAP — etiketlenmeli |
-| EPDS kesme 13 | `mother/epds.ts` | Türkçe geçerlik (Aydın 2004, en iyi kesme 12,5 → ≥13) | 12 Ara 2026 | ✅ ("10-12 sınır" ve madde 10 kuralı doğrulanamadı) |
+| Ek gıda (6. ay, emzirmeye devam) | `solids/*` | WHO 2023 Complementary Feeding; "4. aydan önce başlanmaz", alerjen erken tanıtımı ve meyve suyu yasağı ESPGHAN/AAP | **12 Ara 2026** | ✅ her madde kendi kurumuyla etiketlendi |
+| EPDS kesme 13 | `mother/epds.ts` | Türkçe geçerlik (Aydın 2004, en iyi kesme 12,5 → ≥13) | **12 Ara 2026** | ✅ 10-12 aralığının yayımlanmış eşik olmadığı ekranda yazıyor; kaynaksız yaygınlık sayısı kaldırıldı |
 | Gelişim basamakları | `milestones/milestones.ts` | CDC 2022 + SB GİDR | 14 Eyl 2026 | ✅ |
 | D vitamini "7 günde <5 gün" sayımı | `stats/Assessment.tsx` | **Kaynak yok** | 12 Ara 2026 | ⚠️ "genel öneri" diye etiketli |
 | Ateş 37,5-37,9 "izle" | `stats/fever.ts` | **Kaynak yok** (koruyucu) | 12 Ara 2026 | ⚠️ etiketli |
@@ -63,6 +63,7 @@ python -c "import fitz; d=fitz.open('sb-asi-karti-2026.pdf'); [p.get_pixmap(dpi=
 
 ## Açık işler
 
-- **Ek gıda kartı**: "4. aydan önce asla" ve alerjen tanıtımı WHO 2023'te yok (ESPGHAN/AAP kaynaklı) — atıf düzeltilmeli.
-- **EPDS**: "10-12 sınır değer", madde 10 kuralı ve "her 7-8 anneden biri" cümlesi kaynaklanmalı ya da kaldırılmalı.
 - **2027 aşı takvimi**: 12 Ara 2026 itibarıyla duyuru yok. 1 Eylül 2027'den sonra kontrol et.
+- **EPDS madde 10**: "asla" dışında bir cevabın tek başına yüksek riske çekilmesi klinik pratikte yaygın, ama
+  bunu söyleyen bir rehber metni henüz bulunamadı. Yönlendirme metni (birine söyle, 112) zararsız olduğu için
+  duruyor; kaynak bulunursa kütüğe işlenecek.

@@ -32,7 +32,7 @@ export function scoreEpds(answers: number[]) {
 
 export const EPDS_TEXT: Record<"dusuk" | "sinir" | "yuksek", { title: string; text: string }> = {
   dusuk: { title: "Düşük olasılık", text: "Puan 0-9. Şu an için depresyon belirtisi düşük görünüyor. 2 hafta sonra tekrar; ne hissettiğinizi eşinizle paylaşmaya devam edin." },
-  sinir: { title: "Sınırda", text: "Puan 10-12. Bazı belirtiler var. 1-2 hafta içinde tekrar edin; sürüyorsa aile hekiminize söyleyin. Uyku, destek ve yalnız kalmamak fark yaratır." },
-  yuksek: { title: "Yüksek olasılık — destek alın", text: "Puan 13 ve üstü (Türkçe kesme puanı). Bu bir tanı değil ama doğum sonrası depresyon olasılığı yüksek. Lütfen bu hafta aile hekiminize ya da kadın doğum uzmanınıza bu sonucu gösterin; tedavisi vardır ve iyi yanıt verir. Yalnız değilsiniz: her 7-8 anneden biri bunu yaşıyor." },
+  sinir: { title: "Sınırda", text: "Puan 10-12. Kesme puanının (13) altında ama sıfır da değil; bu aralık yayımlanmış bir eşik değil, tekrar bakmak için kullanıyoruz. 1-2 hafta içinde testi yineleyin; sürüyorsa aile hekiminize söyleyin. Uyku, destek ve yalnız kalmamak fark yaratır." },
+  yuksek: { title: "Yüksek olasılık — destek alın", text: "Puan 13 ve üstü (Türkçe kesme puanı). Bu bir tanı değil ama doğum sonrası depresyon olasılığı yüksek. Lütfen bu hafta aile hekiminize ya da kadın doğum uzmanınıza bu sonucu gösterin; tedavisi vardır ve iyi yanıt verir. Yalnız değilsiniz: doğum sonrası depresyon sık görülür ve tedaviye iyi yanıt verir." },
 };
 export const EPDS_SELF_HARM = "10. maddeye 'asla' dışında bir cevap verdiniz. Kendinize zarar verme düşüncesi, ne kadar seyrek olursa olsun, bugün birine söylenmeli: eşinize, bir yakınınıza, aile hekiminize. Acil durumda 112. Bu düşünceler hastalığın belirtisidir, sizin suçunuz değil ve geçer.";
