@@ -287,3 +287,12 @@ PRN metniyle çelişiyor (kaynak gerek), Report.tsx:85 `zScore ?? 0` hesaplanama
 reminders.ts:88 msgId "" abonelik açılınca sunucuda zamanlanmıyor, Weekly.tsx:23 gece yarısını aşan uyku
 bugüne sayılmıyor, ölü kod minutesSince/inviteMember, yaş hesabı 4 yerde tekrar. Kullanıcı seçimi bekleniyor.
 Codex'e iş: `is-ver.ps1 -Proje bilge -Kime codex -Dosya gorev-codex.md -Baslik "..."` (bkz. [[2pcentegre-topoloji-ve-karar]]).
+
+## 2026-12-12 — Ürün adı: Bilge → Dadı
+Görünen ad `app/src/lib/brand.ts` → `APP_NAME` (tek kaynak). `index.html` title + `vite.config.ts` manifest:
+name "Dadı — Bebek Takibi", short_name "Dadı".
+**Dokunma:** Dexie veritabanı adı (`"bilge"` / `"bilge-demo"`) ve localStorage `bilge.*` anahtarları eski adda kaldı —
+değişirse her telefonun ayarı sıfırlanır, yerel defter boş açılır, aile kodu gider. Ürün adıyla aynı olmaları gerekmiyor.
+Ad taraması ve mağaza (Play/App Store) yayın koşulları: `00-arastirma-ve-fikirler.md` §24. Özet: Android TWA ile kolay
+(25 $, Windows yeter, 12 testçi × 14 gün kapalı test), iOS zor (99 $/yıl, Mac yok → Capacitor + bulut derleme, Web Push
+yerine APNs, Guideline 4.2 riski). Açık soru: Play bu uygulamayı "medical" sayarsa kurumsal hesap + D-U-N-S gerekir.
