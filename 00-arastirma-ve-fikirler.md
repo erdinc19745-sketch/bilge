@@ -481,3 +481,56 @@ developer.android.com TWA, capacitorjs.com/docs/apis/push-notifications, docs.co
 2. Kullanım amacı + sorumluluk reddi metnini yaz; gizlilik politikası sayfası.
 3. Android: TWA paketi + kapalı test (en uzun bekleme).
 4. iOS: Capacitor + APNs + IndexedDB testi, en son.
+
+## 25. Gelir modeli: aile paylaşımı ücretsiz kalmalı mı? (12 Aralık 2026)
+
+**Soru:** "anne telefonu" (iki ebeveynin aynı defteri görmesi) ücretsiz olursa kazanç düşer mi?
+
+**Cevap: düşürmez, büyümeyi destekler.** Gerekçeler:
+- Rakiplerin çoğunda eş paylaşımı ÜCRETSİZ: Huckleberry, Nara Baby, Pebbi, Vivi, Baby Habits. Ücretli yapanlar eşi değil
+  **üçüncü kişiyi** (bakıcı, büyükanne) paraya bağlıyor: Nappie (ücretsizde 1 kullanıcı, premium 10'a kadar), BabySync (2 ebeveyn
+  ücretsiz, 3+ premium), Pip (senkronun kendisi premium).
+- Paywall'a en sık konan şeyler: uyku tahmini + gelişmiş rapor (Huckleberry Plus 5,74 $/ay, Premium 9,99 $/ay),
+  kayıt tutmanın kendisi (Baby Connect), senkron (Pip). TR: Babysfer ₺899,99/yıl, aylık ₺99,99.
+- **Maliyet gerçeği (Dexie Cloud fiyat sayfası):** production kullanıcı 0,12 €/ay (25 koltuk = 3 €/ay), ücretsiz katman 3 kullanıcı,
+  veritabanı sayısı sınırsız. Bir aile = 2 koltuk → **yılda ~2,88 € / aile**.
+
+| Aile | Koltuk | Aylık | Yıllık |
+|---|---|---|---|
+| 100 | 200 | 24 € | 288 € |
+| 1.000 | 2.000 | 240 € | 2.880 € |
+| 10.000 | 20.000 | 2.400 € | 28.800 € |
+
+Bizim mimarimizde ek bir avantaj var: anne ve baba **aynı bulut kullanıcısıyla** bağlanıyor (`api/token.ts` → `sub: FAMILY_USER_ID`),
+yani bugün bir aile = 1 kullanıcı. Çok-aileye geçerken bu korunursa maliyet "kişi başına" değil "aile başına" kalır.
+
+**Öneri:** eş paylaşımı ücretsiz kalsın. Para gerekirse sağlık içeriği DIŞINDAN gelsin:
+1. 3. ve sonraki aile üyesi (bakıcı/büyükanne) ücretli — Dexie maliyeti de tam oradan artıyor, fiyat maliyetle örtüşür.
+2. Anı kitabı / albüm PDF'i, bulut yedek.
+Aşı takvimi, sarılık kuralları, persentil, kırmızı bayraklar, EPDS **paywall'a girmemeli** (etik + sorumluluk + KVKK).
+
+**Vergi/komisyon:** Apple Küçük İşletme Programı %15 (yıllık <1 M$). TR'de KDV %18; dijital hizmet vergisi 1 Oca 2026'dan beri %5
+(2027'de %2,5 planlanıyor). Net kalanı gösteren tek tablo bulunamadı. TR'ye özgü abonelik dönüşüm oranı **doğrulanamadı**;
+genel veri: düşük fiyatlı uygulamalarda indirme→ücretli ortanca %4,3 (RevenueCat 2026).
+
+**Uyarılar:** eş paylaşımını ücretli yapma (pazar lideri ücretsiz veriyor, "aboneliksiz" vaadimizle çelişir) · Dexie ücretsiz
+katmanıyla (3 kullanıcı) ikinci aileyi alma, 4. koltuktan itibaren Pro şart · "bakıcı sınırsız ücretsiz" deme (maliyet sınırsız büyür).
+
+## 26. Arayüz araştırması — 2026/2027 (12 Aralık 2026)
+
+**Uygulananlar (bu tur):** dokunma hedefleri 44 px'e çıkarıldı (WCAG 2.2 SC 2.5.5 + Apple HIG; filtre çipleri 36→44, sesli kayıt
+çipleri 26→40) · yüzen mikrofon artık içeriği örtmüyor (kayıt ekranına alt boşluk, gece ekranında düğmelerin üstüne alındı) ·
+Şerit'e "Güne git" tarih seçici (TR App Store yorumlarındaki en sık istek: "belli bir tarihe gidilebilse", "scroll yapmak çok yorucu").
+
+**Doğrulanan teknik sınırlar:**
+- Declarative Web Push iOS 18.4+ (service worker gerekmiyor, sessiz push YASAK, her push görünür bildirim üretir) →
+  **"uygulama kapalıyken sürekli alarm" hâlâ imkânsız**; push tek seferlik sistem bildirimi.
+- Badging API (ikon rozeti) iOS 16.4+, yalnız ana ekrana eklenmiş web uygulamasında — kullanılabilir, henüz kullanmıyoruz.
+- Widget / Live Activity / Apple Watch: yalnız native (Huckleberry bunları native yapıyor).
+- **iOS 26.1+ uyarısı:** ana ekran web uygulamalarında durum çubuğu davranışı değişti (black-translucent etkisi kayboldu,
+  safe-area-inset 0 olabiliyor), `theme-color` desteği bozuldu diye raporlar var → **gerçek cihazda görsel kontrol gerek.**
+  Kaynak: WebKit bug 301994 (kullanıcı raporu, resmî çözüm yok).
+
+**Sıradaki arayüz adayları:** liste görünümü (grafik okumak istemeyen için; Cradlewise'ın gerekçesi "gece yarısı kimse grafik
+okumak istemez") · uyanıklık süresi göstergesi + tahmini sonraki uyku · dinamik yazı tipi bağlama (`font: -apple-system-body`,
+alt elemanlarda rem) · alt sekme çubuğunda ölçülü cam etkisi (gece ekranında asla).
