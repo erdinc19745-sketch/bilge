@@ -1,6 +1,7 @@
 import { APP_NAME } from "../../lib/brand";
 import { useEffect, useRef, useState } from "react";
-import { addEvent, db, endEvent, reopenEvent, startEvent } from "../../db/db";
+import { addEvent, consumeAutoWake, db, endEvent, reopenEvent, startEvent } from "../../db/db";
+import { fmtDuration } from "../../lib/time";
 import { Icon } from "../../lib/icons";
 import { parseTurkishMulti, PARSER_EXAMPLES, type Parsed } from "./parseTurkish";
 import { answerQuestion, isQuestion } from "./askTurkish";
@@ -42,8 +43,23 @@ const addUnparsed = (t: string) => { try { const a = getUnparsed().filter((x) =>
 /** Ayrıştırılmış komutu uygula; etiket + geri alma döner */
 export async function applyParsed(p: Parsed): Promise<{ label: string; undo?: () => Promise<void> }> {
   const running = async (type: "uyku" | "emzirme") => (await db.events.where("type").equals(type).reverse().sortBy("start")).find((e) => e.end == null);
-  if (p.kind === "add") { const id = await addEvent(p.event); return { label: p.label, undo: () => db.events.delete(id) }; }
-  if (p.kind === "sleepStart") { const id = await addEvent({ type: "uyku", start: p.at }); return { label: p.label, undo: () => db.events.delete(id) }; }
+  if (p.kind === "add") {
+    // Süresi verilmeden "emzirmeye başladı" denmişse ikinci bir açık emzirme açılmasın
+    if (p.event.type === "emzirme" && p.event.end == null && (await running("emzirme"))) return { label: "Zaten emziriyor — bitirmek için \"bitti\" de" };
+    const id = await addEvent(p.event);
+    const woke = consumeAutoWake();
+    const label = woke ? `${p.label} · uyandı (${fmtDuration(woke.sleptMs)})` : p.label;
+    return { label, undo: async () => { await db.events.delete(id); if (woke) await reopenEvent(woke.id); } };
+  }
+  if (p.kind === "sleepStart") {
+    // Düğmelerle aynı kurallar: zaten uyuyorsa ikinci bir uyku açma, memede uyuduysa emzirmeyi bitir.
+    if (await running("uyku")) return { label: "Zaten uyuyor" };
+    const feed = await running("emzirme");
+    if (feed) await endEvent(feed.id);
+    const id = await addEvent({ type: "uyku", start: p.at });
+    const label = feed ? `${p.label} · emzirme bitti` : p.label;
+    return { label, undo: async () => { await db.events.delete(id); if (feed) await reopenEvent(feed.id); } };
+  }
   if (p.kind === "sleepEnd") {
     const r = await running("uyku");
     if (!r) return { label: "Devam eden uyku yok" };

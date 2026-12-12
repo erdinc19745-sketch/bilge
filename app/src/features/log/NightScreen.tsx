@@ -51,9 +51,9 @@ export default function NightScreen({ onExit }: { onExit: () => void }) {
     if (!(await confirmIfNeeded("emzirme-bitir", { title: "Emzirme bitsin mi?", text: `${fmtDuration(now - e.start)} sürdü.`, ok: "Bitir" }))) return;
     await endEvent(e.id); done(`Emzirme · ${fmtDuration(Date.now() - e.start)}`, () => reopenEvent(e.id));
   };
-  const diaper = async (d: "islak" | "kaka") => {
-    if (!(await confirmIfNeeded("bez", { title: `Bez kaydedilsin mi? (${d === "islak" ? "çiş" : "kaka"})`, ok: "Kaydet" }))) return;
-    const id = await addEvent({ type: "bez", start: Date.now(), diaper: d }); done(d === "islak" ? "Çiş bezi" : "Kaka", () => db.events.delete(id));
+  const diaper = async (d: "islak" | "kaka" | "ikisi") => {
+    if (!(await confirmIfNeeded("bez", { title: `Bez kaydedilsin mi? (${d === "islak" ? "çiş" : d === "kaka" ? "kaka" : "çiş + kaka"})`, ok: "Kaydet" }))) return;
+    const id = await addEvent({ type: "bez", start: Date.now(), diaper: d }); done(d === "islak" ? "Çiş bezi" : d === "kaka" ? "Kaka" : "Çiş + kaka", () => db.events.delete(id));
   };
   const sleep = async () => {
     if (runningSleep) {
@@ -96,9 +96,10 @@ export default function NightScreen({ onExit }: { onExit: () => void }) {
             <Big onTap={() => feed("sag")} tone="#e0894f" label="Sağ" sub={nextSide === "sag" ? "sıra bunda" : "emzir"} hint={nextSide === "sag"} />
           </div>
         )}
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-3 gap-3">
           <Big onTap={() => diaper("islak")} tone="#4fb08a" label="Çiş" />
           <Big onTap={() => diaper("kaka")} tone="#4fb08a" label="Kaka" />
+          <Big onTap={() => diaper("ikisi")} tone="#4fb08a" label="İkisi" />
         </div>
         <Big onTap={sleep} tone="#5a94e0" label={runningSleep ? "Uyandı" : "Uyudu"} sub={runningSleep ? `${fmtDuration(now - runningSleep.start)} uyudu` : "uykuyu başlat"} />
         <div className="flex items-center justify-between pt-1">
