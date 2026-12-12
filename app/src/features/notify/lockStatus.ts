@@ -1,3 +1,4 @@
+import { APP_NAME } from "../../lib/brand";
 import { db } from "../../db/db";
 import { fmtDuration, fmtTime } from "../../lib/time";
 import { DEFAULT_RULES } from "./reminders";
@@ -27,13 +28,13 @@ export async function updateLockStatus() {
       ? `Uyuyor ${fmtDuration(now - runningSleep.start)}`
       : lastSleep?.end
         ? `Uyanık ${fmtDuration(now - lastSleep.end)}${feedAt ? ` · son beslenme ${fmtDuration(now - feedAt)} önce` : ""}`
-        : feedAt ? `Son beslenme ${fmtDuration(now - feedAt)} önce` : "Bilge";
+        : feedAt ? `Son beslenme ${fmtDuration(now - feedAt)} önce` : APP_NAME;
   const next = nextFeed ? (nextFeed > now ? `Sonraki beslenme ~${fmtTime(nextFeed)}` : "Beslenme zamanı geldi") : "";
 
   const n = noiseState();
   const title = n.playing ? `${KINDS.find((k) => k.id === n.kind)?.label ?? "Uyku sesi"} · ${status}` : status;
-  const artist = [next, baby?.name ?? "Bilge"].filter(Boolean).join(" · ");
+  const artist = [next, baby?.name ?? APP_NAME].filter(Boolean).join(" · ");
   try {
-    navigator.mediaSession.metadata = new MediaMetadata({ title, artist, album: "Bilge", artwork: [{ src: "/icon-512.png", sizes: "512x512", type: "image/png" }] });
+    navigator.mediaSession.metadata = new MediaMetadata({ title, artist, album: APP_NAME, artwork: [{ src: "/icon-512.png", sizes: "512x512", type: "image/png" }] });
   } catch { /* eski tarayıcı */ }
 }

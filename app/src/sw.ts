@@ -1,4 +1,5 @@
 /// <reference lib="webworker" />
+import { APP_NAME } from "./lib/brand";
 import { cleanupOutdatedCaches, precacheAndRoute } from "workbox-precaching";
 import { clientsClaim } from "workbox-core";
 
@@ -15,7 +16,7 @@ precacheAndRoute(self.__WB_MANIFEST);
 self.addEventListener("push", (e) => {
   const d = (e.data?.json() ?? {}) as { title?: string; body?: string; tag?: string; url?: string };
   e.waitUntil(
-    self.registration.showNotification(d.title ?? "Bilge", {
+    self.registration.showNotification(d.title ?? APP_NAME, {
       body: d.body,
       icon: "/icon-192.png",
       badge: "/icon-192.png",

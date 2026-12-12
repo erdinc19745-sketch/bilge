@@ -1,3 +1,4 @@
+import { APP_NAME } from "../../lib/brand";
 import { useEffect, useRef, useState } from "react";
 import { addEvent, db, endEvent, reopenEvent, startEvent } from "../../db/db";
 import { Icon } from "../../lib/icons";
@@ -236,12 +237,12 @@ export default function VoiceSheet({ onSaved }: { onSaved: (label: string, undo?
         )}
         {!text && IOS && (
           <div className="text-[11px] muted">
-            <button className="underline" onClick={() => setTip((v) => !v)}>Eller serbest: "Hey Siri, Bilge" {tip ? "▲" : "▼"}</button>
+            <button className="underline" onClick={() => setTip((v) => !v)}>Eller serbest: "Hey Siri, {APP_NAME}" {tip ? "▲" : "▼"}</button>
             {tip && (
               <ol className="list-decimal pl-4 mt-1 flex flex-col gap-0.5">
                 <li>Kısayollar uygulaması → + → eylem ekle: <b>Metni Dikte Et</b> (dil: Türkçe).</li>
                 <li>İkinci eylem: <b>URL'yi Aç</b> → adres: <b>{location.origin}/?say=</b> ve hemen ardından "Diktelenen Metin" değişkenini ekle.</li>
-                <li>Kısayola <b>Bilge</b> adını ver. Artık "Hey Siri, Bilge" → "sağdan on beş dakika emdi" → kaydolur.</li>
+                <li>Kısayola <b>{APP_NAME}</b> adını ver. Artık "Hey Siri, {APP_NAME}" → "sağdan on beş dakika emdi" → kaydolur.</li>
                 <li>Not: Safari'de açılır; ilk seferde orada da aile kodunu gir (aynı deftere yazar).</li>
               </ol>
             )}

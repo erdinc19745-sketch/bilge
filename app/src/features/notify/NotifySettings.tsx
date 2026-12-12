@@ -1,3 +1,4 @@
+import { APP_NAME } from "../../lib/brand";
 import { useEffect, useState } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
 import { db } from "../../db/db";
@@ -29,7 +30,7 @@ export default function NotifySettings({ baby }: { baby: Baby }) {
     const r = await enablePush();
     if (r === "ok") { setMine(true); setMsg("Bu cihaz bildirim alacak."); }
     else if (r === "not-standalone") setMsg("iPhone'da önce Safari → Paylaş → Ana Ekrana Ekle, sonra uygulamayı oradan açıp tekrar dene.");
-    else if (r === "denied") setMsg("İzin verilmedi. Ayarlar → Bildirimler → Bilge'den açabilirsin.");
+    else if (r === "denied") setMsg(`İzin verilmedi. Ayarlar → Bildirimler → ${APP_NAME} içinden açabilirsin.`);
     else setMsg("Bu tarayıcı desteklemiyor ya da sunucu anahtarı eksik.");
   };
 
@@ -64,7 +65,7 @@ export default function NotifySettings({ baby }: { baby: Baby }) {
         {mine ? "🔕 Bu cihazda kapat" : "🔔 Bu cihazda aç"}
       </button>
       {msg && <p className="text-xs muted">{msg}</p>}
-      <p className="text-[10px] muted">Uygulama <b>kapalıyken</b> iPhone web uygulamasına sürekli alarm çaldırmaz; onun yerine beslenme/uyku/ilaç hatırlatması <b>3 bildirim</b> olarak gelir (0 · 1 · 3 dk), uygulamayı açınca kalanı durur. Ses iPhone'un sistem sesidir: iPhone Ayarlar → Bildirimler → Bilge → <b>Sesler</b> açık; Odak/Rahatsız Etmeyin kapalı. Üçüncü katman: Takvim aboneliği (Takvim sekmesi) uygulama kapalıyken Takvim uyarısı çalar.</p>
+      <p className="text-[10px] muted">Uygulama <b>kapalıyken</b> iPhone web uygulamasına sürekli alarm çaldırmaz; onun yerine beslenme/uyku/ilaç hatırlatması <b>3 bildirim</b> olarak gelir (0 · 1 · 3 dk), uygulamayı açınca kalanı durur. Ses iPhone'un sistem sesidir: iPhone Ayarlar → Bildirimler → {APP_NAME} → <b>Sesler</b> açık; Odak/Rahatsız Etmeyin kapalı. Üçüncü katman: Takvim aboneliği (Takvim sekmesi) uygulama kapalıyken Takvim uyarısı çalar.</p>
       {!codeSaved && (
         <div className="rounded-xl p-3 text-xs flex flex-col gap-2" style={{ background: "color-mix(in srgb, var(--accent) 12%, var(--card))" }}>
           <span>Hatırlatma sunucusu için bu telefonda aile kodu kayıtlı değil (eski girişten kalma). Bir kez gir:</span>

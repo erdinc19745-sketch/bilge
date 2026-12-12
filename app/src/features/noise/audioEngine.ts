@@ -1,3 +1,4 @@
+import { APP_NAME } from "../../lib/brand";
 /**
  * Uyku sesi motoru — uygulama çapında tek örnek; ekran/bölme değişse de çalar.
  * Dikişsiz döngü: Web Audio AudioBufferSourceNode(loop). Arka planda kalması için (iOS) aynı dokunuşla
@@ -100,7 +101,7 @@ export async function play(kind: Kind = state.kind) {
   window.clearInterval(timer);
   timer = window.setInterval(() => { if (state.endsAt && Date.now() >= state.endsAt) stop(); else emit(); }, 1000);
   if ("mediaSession" in navigator) {
-    navigator.mediaSession.metadata = new MediaMetadata({ title: KINDS.find((k) => k.id === kind)!.label, artist: "Bilge · uyku sesi" });
+    navigator.mediaSession.metadata = new MediaMetadata({ title: KINDS.find((k) => k.id === kind)!.label, artist: `${APP_NAME} · uyku sesi` });
     navigator.mediaSession.setActionHandler("pause", stop);
     navigator.mediaSession.setActionHandler("play", () => play(kind));
   }
@@ -123,7 +124,7 @@ export async function keepAliveStart(): Promise<boolean> {
   const p = keepAlive!.play().then(() => true, () => false);
   if (c.state === "suspended") c.resume().catch(() => undefined);
   if ("mediaSession" in navigator && !state.playing) {
-    navigator.mediaSession.metadata = new MediaMetadata({ title: "Gece alarm modu açık", artist: "Bilge" });
+    navigator.mediaSession.metadata = new MediaMetadata({ title: "Gece alarm modu açık", artist: APP_NAME });
   }
   return p;
 }

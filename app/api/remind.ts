@@ -1,3 +1,4 @@
+import { APP_NAME } from "../src/lib/brand.js";
 import { Client } from "@upstash/qstash";
 import { hasValidSession } from "./_lib/session.js";
 
@@ -40,7 +41,7 @@ export default async function handler(req: Req, res: Res) {
         const r = await qstash.publishJSON({
           url: `https://${host}/api/push`,
           body: {
-            title: String(b.title ?? "Bilge"),
+            title: String(b.title ?? APP_NAME),
             body: i === 0 ? String(b.body ?? "") : `${String(b.body ?? "")} (tekrar ${i + 1}/${repeat.length} — uygulamayı açınca durur)`,
             tag: i === 0 ? String(b.tag ?? "bilge") : `${String(b.tag ?? "bilge")}-${i}`,
             subs,

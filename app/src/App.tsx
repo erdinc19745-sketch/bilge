@@ -1,3 +1,4 @@
+import { APP_NAME } from "./lib/brand";
 import { parseISO } from "date-fns";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { useLiveQuery, useObservable } from "dexie-react-hooks";
@@ -125,7 +126,7 @@ export default function App() {
             {avatar ? <Img blob={avatar.blob} className="w-full h-full object-cover" /> : <Icon name={baby ? "baby" : "moon"} size={22} />}
           </span>
           <span>
-            <span className="text-xl font-bold block leading-tight" style={{ letterSpacing: "-0.01em" }}>{baby?.name || "Bilge"}</span>
+            <span className="text-xl font-bold block leading-tight" style={{ letterSpacing: "-0.01em" }}>{baby?.name || APP_NAME}</span>
             {baby && <AgeBadge birthDate={baby.birthDate} />}
           </span>
         </button>

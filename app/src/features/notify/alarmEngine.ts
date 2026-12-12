@@ -1,3 +1,4 @@
+import { APP_NAME } from "../../lib/brand";
 import { db, demoMode } from "../../db/db";
 import { keepAliveStart, keepAliveStop, keepAliveInfo, playAlarmTone, stopAlarmTone, chime } from "../noise/audioEngine";
 import { updateLockStatus } from "./lockStatus";
@@ -76,7 +77,7 @@ async function ring(label: string, kind: string, again = 0) {
   emit();
   navigator.vibrate?.([300, 200, 300, 200, 300]);
   if ("mediaSession" in navigator) {
-    navigator.mediaSession.metadata = new MediaMetadata({ title: `⏰ ${label}`, artist: "Bilge alarm — durdurmak için dokun" });
+    navigator.mediaSession.metadata = new MediaMetadata({ title: `⏰ ${label}`, artist: `${APP_NAME} alarm — durdurmak için dokun` });
     navigator.mediaSession.setActionHandler("pause", () => stopRinging());
     navigator.mediaSession.setActionHandler("play", () => stopRinging());
   }

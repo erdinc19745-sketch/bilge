@@ -1,3 +1,4 @@
+import { APP_NAME } from "../src/lib/brand.js";
 import { addDays, addMonths, parseISO } from "date-fns";
 import { buildSchedule, KIND_LABEL } from "../src/features/calendar/schedule.js";
 import { readAll } from "./_lib/dexie.js";
@@ -44,7 +45,7 @@ export default async function handler(req: Req, res: Res) {
   const lines: string[] = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//Bilge//Bebek Takvimi//TR",
+    `PRODID:-//${APP_NAME}//Bebek Takvimi//TR`,
     "CALSCALE:GREGORIAN",
     "METHOD:PUBLISH",
     `X-WR-CALNAME:${esc(name)} — sağlık takvimi`,
@@ -99,7 +100,7 @@ export default async function handler(req: Req, res: Res) {
       const title = med ? `${med.name}${med.dose ? ` · ${med.dose}` : ""} zamanı` : LABEL[r.kind] ?? "Hatırlatma";
       lines.push(
         "BEGIN:VEVENT", `UID:bilge-rem-${r.kind}-${r.at}@bilge`, `DTSTAMP:${dtstamp}`, `DTSTART:${utc(r.at)}`, `DTEND:${utc(r.at + 10 * 60_000)}`,
-        `SUMMARY:${esc(`⏰ ${title} — ${name}`)}`, "DESCRIPTION:Bilge hatırlatması (uygulamadaki kayıtlara göre otomatik)",
+        `SUMMARY:${esc(`⏰ ${title} — ${name}`)}`, `DESCRIPTION:${APP_NAME} hatırlatması (uygulamadaki kayıtlara göre otomatik)`,
         "BEGIN:VALARM", "ACTION:DISPLAY", "TRIGGER:-PT0M", `DESCRIPTION:${esc(title)}`, "END:VALARM", "END:VEVENT",
       );
     }

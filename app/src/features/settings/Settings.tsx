@@ -1,3 +1,4 @@
+import { APP_NAME } from "../../lib/brand";
 import { useEffect, useState } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
 import { format, parseISO } from "date-fns";
@@ -69,7 +70,7 @@ export default function Settings() {
     // iPhone: paylaşım menüsü açılır (Dosyalar, WhatsApp, Mail...). Masaüstü: indirme.
     try { localStorage.setItem("bilge.lastBackup", String(Date.now())); } catch { /* */ }
     if (navigator.canShare?.({ files: [file] })) {
-      await navigator.share({ files: [file], title: "Bilge yedek" });
+      await navigator.share({ files: [file], title: `${APP_NAME} yedek` });
     } else {
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
@@ -93,7 +94,7 @@ export default function Settings() {
     const csv = "\ufeff" + [head.map(q).join(";"), ...rows].join("\r\n");
     const fileName = `bilge-kayitlar-${new Date().toISOString().slice(0, 10)}.csv`;
     const file = new File([csv], fileName, { type: "text/csv;charset=utf-8" });
-    if (navigator.canShare?.({ files: [file] })) await navigator.share({ files: [file], title: "Bilge kayıtlar (CSV)" });
+    if (navigator.canShare?.({ files: [file] })) await navigator.share({ files: [file], title: `${APP_NAME} kayıtlar (CSV)` });
     else { const a = document.createElement("a"); a.href = URL.createObjectURL(file); a.download = fileName; a.click(); }
   };
 
@@ -236,7 +237,7 @@ export default function Settings() {
       {baby && <DataReset />}
 
       <p className="text-[10px] muted text-center pb-2">
-        Bilge · sürüm {__BUILD__} · Tıbbi tavsiye değildir; eşikler Sağlık Bakanlığı / WHO / AAP / NICE kaynaklıdır (Özet → Değerlendirme → kaynaklar).
+        {APP_NAME} · sürüm {__BUILD__} · Tıbbi tavsiye değildir; eşikler Sağlık Bakanlığı / WHO / AAP / NICE kaynaklıdır (Özet → Değerlendirme → kaynaklar).
       </p>
     </div>
   );

@@ -1,3 +1,4 @@
+import { APP_NAME } from "../../lib/brand";
 import { useEffect, useState } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
 import { differenceInCalendarDays, differenceInDays, format, parseISO, startOfDay, subDays } from "date-fns";
@@ -188,7 +189,7 @@ export default function Report({ baby, onClose }: { baby: Baby; onClose: () => v
           <p className="print-only text-sm whitespace-pre-wrap">{questions || "—"}</p>
         </Sec>
 
-        <p className="text-[10px] muted mt-4">Bilge bebek defteri · aile kayıtlarından otomatik üretildi; tıbbi belge değildir.</p>
+        <p className="text-[10px] muted mt-4">{APP_NAME} bebek defteri · aile kayıtlarından otomatik üretildi; tıbbi belge değildir.</p>
       </div>
     </div>
   );

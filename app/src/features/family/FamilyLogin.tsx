@@ -1,3 +1,4 @@
+import { APP_NAME } from "../../lib/brand";
 import { useState } from "react";
 import { db } from "../../db/db";
 import { getFamilyCode, getRole, ROLE_LABEL, setFamilyCode, setRole, type Role } from "./family";
@@ -33,7 +34,7 @@ export default function FamilyLogin() {
     <div className="flex flex-col gap-5 pt-6 fade-in">
       <div className="text-center flex flex-col items-center gap-2">
         <Chip name="moon" tone="accent" size={64} />
-        <h1 className="text-2xl font-bold">Bilge</h1>
+        <h1 className="text-2xl font-bold">{APP_NAME}</h1>
         <p className="muted text-sm">Aile defteri — herkes aynı sayfada</p>
       </div>
       {IOS && !isStandalone() && (

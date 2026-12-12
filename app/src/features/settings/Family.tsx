@@ -1,3 +1,4 @@
+import { APP_NAME } from "../../lib/brand";
 import { useState } from "react";
 import { useLiveQuery, useObservable } from "dexie-react-hooks";
 import { cloudEnabled, db, currentUser$, syncState$ } from "../../db/db";
@@ -85,7 +86,7 @@ export default function Family() {
             className="btn btn-accent text-sm"
             style={{ minHeight: 44 }}
             onClick={() => {
-              const text = `Bilge – bebek defterimiz 🌙\n${window.location.origin}\nAçınca "Ana Ekrana Ekle" de, kim olduğunu seç, aile kodu: ${getFamilyCode()}`;
+              const text = `${APP_NAME} – bebek defterimiz 🌙\n${window.location.origin}\nAçınca "Ana Ekrana Ekle" de, kim olduğunu seç, aile kodu: ${getFamilyCode()}`;
               if (navigator.share) navigator.share({ text }).catch(() => undefined);
               else navigator.clipboard?.writeText(text);
             }}
