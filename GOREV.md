@@ -8,6 +8,7 @@ Codex (PC-B) ve Claude (PC-A) aynı repoda paralel çalışır: biri yazarken di
 Canlı sürüm iPhone'da gerçek kullanımda — **kırmayan, küçük, doğrulanmış adımlar.**
 
 ## Tamamlananlar
+- [x] Ürün adı **Bilge → Dadı**: görünen ad tek sabitte (src/lib/brand.ts APP_NAME), index.html + manifest ("Dadı — Bebek Takibi" / short_name "Dadı"); iç kimlikler (Dexie "bilge", localStorage bilge.*) bilerek değişmedi (commit ed63693 + bu commit, claude, 12 Ara 2026).
 - [x] Aday 6: İsteğe bağlı birthTime, Ayarlar alanı ve sarılık saat hesabı eklendi; saat yoksa ±12 sa notu, 9 regresyon testi; Dexie v9 korundu (commit `7b96d79`, codex, 20 Eyl 2026).
 - [x] Aday 1: Mevcut prn alanıyla PRN aralığı %100, kür %85; kart metni ve 9 doz aralığı regresyon testi (commit `5184758`, codex, 20 Eyl 2026).
 - [x] Aday 7: Kilo kaybı dal önceliği ve 14 gün sonrası doğum kilosuna dönüş uyarısı düzeltildi; saf fonksiyon ve 14 regresyon testi (commit `424b58d`, codex, 20 Eyl 2026).
@@ -21,6 +22,9 @@ Canlı sürüm iPhone'da gerçek kullanımda — **kırmayan, küçük, doğrula
 - [x] Repo iki PC'ye açıldı, kural/görev dosyaları eklendi (commit `e4ff50b`, claude, 19 Eyl 2026)
 
 ## Sıradaki adım
+- [ ] kullanıcı: Vercel deploy + GitHub push (ad değişikliği canlıya çıksın)
+- [ ] kullanıcı: iPhone ana ekran simgesini yenile — ÖNCE Ayarlar→Yedek al, sonra eski simgeyi sil, siteyi tekrar Ana Ekrana Ekle, aile kodunu gir (iOS simgeyi silince site verisini de silebilir; bulut yeniden iner)
+- [ ] mağaza: Play "medical" sınıfı netleştirilecek (kurumsal hesap + D-U-N-S gerekir mi) — araştırma md §24
 - [ ] kullanıcı test eder (iPhone): ilaç PRN uyarısı, sarılık saati, kilo değerlendirmesi
 
 ## Adaylar
@@ -36,4 +40,4 @@ Canlı sürüm iPhone'da gerçek kullanımda — **kırmayan, küçük, doğrula
 - PC-B'de bulut yok (`dexie-cloud.json` yalnız PC-A'da) → orada uygulama yerel modda; test/tsc/build için yeterli.
 
 ## Son güncelleyen
-Son güncelleyen: codex, 2026-09-20
+Son güncelleyen: claude, 2026-12-12

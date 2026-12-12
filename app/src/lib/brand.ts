@@ -8,7 +8,7 @@
  * uygulama "kayıt yok" gösterir) ve aile kodu kaybolur. Kullanıcıya görünmeyen bu adların ürün adıyla aynı
  * olması gerekmiyor.
  */
-export const APP_NAME = "Bilge";
+export const APP_NAME = "Dadı";
 
 /** Başlık altı / paylaşım metinlerinde kullanılan kısa tanım */
 export const APP_TAGLINE = "Bebek defteri";

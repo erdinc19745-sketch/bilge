@@ -27,8 +27,8 @@ export default defineConfig({
       includeAssets: ["apple-touch-icon.png"],
       manifest: {
         id: "/",
-        name: "Bilge",
-        short_name: "Bilge",
+        name: "Dadı — Bebek Takibi",
+        short_name: "Dadı",
         description: "Bebek takip defteri",
         lang: "tr",
         display: "standalone",

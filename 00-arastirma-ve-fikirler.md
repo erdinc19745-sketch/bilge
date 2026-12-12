@@ -444,3 +444,40 @@ süt stoku · gece modu · tek elle kayıt · çoklu bebek · sesle kayıt (yeni
 3. CSV dışa aktarma (Ayarlar → Yedek).
 4. Karın üstü süresi (tummy time) + banyo kaydı (Bakım bölmesi, AAP kaynaklı hedef).
 5. Native karar (widget/Watch) — ürünleşme kararıyla birlikte, Ekim.
+
+## 24. Ad değişikliği ve mağaza yayını araştırması (12 Aralık 2026)
+
+### Ad: Bilge → **Dadı**
+Kızın adı yerine markalaşabilir bir ad arandı. Tarama: iTunes Search API (TR+US storefront) + RDAP domain sorgusu.
+- **Elendi** (aynı işi yapan uygulama var): Kuzum, Nenni, Minnak, Tomurcuk, Kundak, Filiz, Miniko, Ninnio.
+- **Riskli**: Beşik ("Beşik: Anne Baba Topluluğu"), Pusula/Günce/Yuva (jenerik + dolu), Loli (uluslararası kötü çağrışım).
+- **Temiz**: Dadı, Emzik, Bebekçe, Bebisu, Mimila, Uykulu. → Seçilen: **Dadı** (mağaza başlığı "Dadı — Bebek Takibi").
+- Doğrulanamadı: TÜRKPATENT tescili (site otomatik aranamıyor; 9/42/44. sınıfta elle bakılmalı), Google Play araması, `.app` domainleri (RDAP 403/429).
+- Kodda: `src/lib/brand.ts` → `APP_NAME`. İç kimlikler (Dexie "bilge", localStorage `bilge.*`) BİLEREK değişmedi — değişirse telefonlardaki ayar sıfırlanır, yerel defter boş açılır.
+
+### Mağaza yayını (kaynaklı; ayrıntı aşağıdaki bağlantılarda)
+**Android (daha kolay, Windows yeter):** Play hesabı 25 $ tek sefer; PWABuilder/Bubblewrap ile TWA paketi (Digital Asset Links); kod değişikliği ~yok.
+Takvim: hazırlık 2-4 gün + **12 testçi × 14 gün kesintisiz kapalı test** (13 Kas 2023 sonrası açılan kişisel hesaplar) + inceleme ~7 gün.
+**iOS (zor):** Apple Developer 99 $/yıl (TR fiyatı resmî doğrulanamadı; bir geliştirici beyanı ~1.029 TL). Mac yok → Capacitor + bulut derleme
+(Codemagic 500 ücretsiz macOS dk/ay, sonrası 0,095 $/dk). **Kod işi var:** WKWebView'da Web Push ÇALIŞMAZ → APNs'e geçilmeli;
+Guideline 4.2 "yeniden paketlenmiş web sitesi" reddi için native özellik şart; Capacitor iOS'ta IndexedDB kopma hatası açık (WebKit #277615) → gerçek cihazda test.
+
+**Uyum riskleri:**
+- Google "medical apps" (tıbbi bilgi/kaynak sunan) için **kurumsal hesap + D-U-N-S** istiyor; uyku/beslenme takibi "health & fitness" sayılıyor.
+  Aşı takvimi + izlem protokolü bizi hangi sınıfa sokar: **belirsiz, Play kararına bağlı.** Android'e para harcamadan netleştir.
+- Apple 1.4.1 (tıbbi doğruluk + "doktora danışın" uyarısı), 5.1.3 (sağlık verisi reklam/veri madenciliğinde kullanılamaz, iCloud'da saklanamaz),
+  App Privacy etiketinde sağlık verisi beyanı; buluta giden veri "toplanıyor" sayılır.
+- Tıbbi cihaz riski: kullanım amacı metni "kayıt + bilgilendirme" olmalı, "teşhis/öneri" dili olmamalı (TR mevzuatı AB MDR 2017/745 ile uyumlu;
+  TİTCK'nin bebek takip uygulamasına özgü kararı yok — doğrulanamadı).
+- KVKK: bebek sağlık verisi özel nitelikli → aydınlatma + açık rıza; AB sunucusuna aktarım için standart sözleşme + 5 iş günü içinde Kurum'a bildirim.
+  VERBİS istisnası (2025/1572) tek kişilik geliştiricide muhtemelen geçerli ama mali müşavir/avukat teyidi gerekir.
+
+Kaynaklar: developer.apple.com/app-store/review/guidelines, /programs/enroll, /app-store/app-privacy-details,
+support.google.com/googleplay/android-developer (14151465 kapalı test, 13634885 kurumsal hesap, 13996367 medical apps, 9893335 Families),
+developer.android.com TWA, capacitorjs.com/docs/apis/push-notifications, docs.codemagic.io/billing/pricing, bugs.webkit.org #277615, kvkk.gov.tr/Icerik/2053.
+
+### Sıradaki adım (öneri sırası)
+1. Play'in bu uygulamayı "medical" sayıp saymadığını netleştir (kurumsal hesap gerekir mi).
+2. Kullanım amacı + sorumluluk reddi metnini yaz; gizlilik politikası sayfası.
+3. Android: TWA paketi + kapalı test (en uzun bekleme).
+4. iOS: Capacitor + APNs + IndexedDB testi, en son.
