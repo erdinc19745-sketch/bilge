@@ -9,8 +9,8 @@ const dates = (birth: string) => Object.fromEntries(
 describe("buildSchedule regression", () => {
   it("keeps every key unique and dates in nondecreasing order", () => {
     const items = buildSchedule("2026-09-09");
-    expect(items).toHaveLength(36);
-    expect(new Set(items.map((item) => item.key)).size).toBe(36);
+    expect(items).toHaveLength(37);
+    expect(new Set(items.map((item) => item.key)).size).toBe(37);
     for (let i = 1; i < items.length; i++) {
       expect(items[i].date.getTime()).toBeGreaterThanOrEqual(items[i - 1].date.getTime());
     }
@@ -19,6 +19,8 @@ describe("buildSchedule regression", () => {
   it("preserves explicit dates for all doses, screenings and follow-ups", () => {
     expect(dates("2026-09-09")).toEqual({
       hepb1: "2026-09-09", izlem1: "2026-09-09", izlem2: "2026-09-11",
+      // Bakanlık izlem protokolü: doğumdan hemen sonra 1 mg İM K vitamini (protokol metni, "Bebek stabilize olduktan sonra")
+      kvit: "2026-09-09",
       topuk: "2026-09-13", izlem3: "2026-09-24",
       // D vitamini 15. günden 1. güne alındı: Bakanlık D Vitamini Uygulama Rehberi yaşamın ilk günlerinde
       // başlatıyor, "2-3 hafta beklemeye gerek yoktur" diyor. Eski tarih (2026-09-24) rehberle çelişiyordu.

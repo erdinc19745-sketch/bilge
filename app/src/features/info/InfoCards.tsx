@@ -37,6 +37,8 @@ const CARDS: Card[] = [
       "Sigara, nikotin, elektronik sigara dumanı yok",
       "Kundak, dönme belirtileri başlayınca biter (3-4 ay)",
       "Ağırlıklı battaniye/kundak yok; 'nefes monitörü' koruma sağlamaz",
+      "Araç koltuğunda, salıncakta ya da kucakta uyuyakalırsa sert ve düz yatağa al; oralarda uzun uyku güvenli değil",
+      "Araçta arkaya bakan koltuk, koltuğun boy/kilo sınırına kadar (AAP/NHTSA); koltuk yalnız yolculuk için",
       "Uyanıkken gözetimli karın üstü oyun: 7. haftada günde 15-30 dk",
     ],
   },

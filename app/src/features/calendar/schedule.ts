@@ -20,7 +20,8 @@ type Def = { key: string; kind: ScheduleKind; title: string; detail?: string; da
 const DEFS: Def[] = [
   // Doğum
   { key: "hepb1", kind: "asi", title: "Hepatit B (1. doz)", day: 0 },
-  { key: "izlem1", kind: "izlem", title: "1. izlem (hastanede)", detail: "Fizik muayene, işitme taraması", day: 0 },
+  { key: "kvit", kind: "ilac", title: "K vitamini (doğumda)", detail: "1 mg kas içine — Bakanlık izlem protokolü, doğumdan hemen sonra. Yapıldıysa işaretle", day: 0 },
+  { key: "izlem1", kind: "izlem", title: "1. izlem (hastanede)", detail: "Fizik muayene, işitme taraması. Hastanede yapıldı mı diye sor; kalp taraması (nabız oksimetresi) yapıldıysa not al", day: 0 },
   { key: "izlem2", kind: "izlem", title: "2. izlem (48 saat)", day: 2 },
   { key: "topuk", kind: "tarama", title: "Topuk kanı", detail: "Bakanlık Yenidoğan Tarama Programı: fenilketonüri, hipotiroidi, biyotinidaz, kistik fibrozis, SMA ve programa eklenen diğer hastalıklar. Kan 3-5. günde alınır; güncel kapsamı aile hekimine sor", day: 4, window: 2 },
   { key: "izlem3", kind: "izlem", title: "3. izlem (15. gün)", detail: "13-17. günler", day: 15, window: 2 },
@@ -36,7 +37,7 @@ const DEFS: Def[] = [
   { key: "izlem6", kind: "izlem", title: "6. izlem (3. ay)", detail: "Anemi testi (hemogram)", month: 3, window: 5 },
   // 4. ay
   { key: "izlem7", kind: "izlem", title: "7. izlem (4. ay)", month: 4, window: 5 },
-  { key: "demir", kind: "ilac", title: "Demir damlası başlangıcı", detail: "4. aydan 12. aya kadar", month: 4 },
+  { key: "demir", kind: "ilac", title: "Demir damlası başlangıcı", detail: "Bakanlık: anemi yoksa 4. aydan itibaren ücretsiz koruyucu doz, 12. aya kadar. Prematüre bebekte 2. ayda başlanır — dozu aile hekimi söyler", month: 4 },
   { key: "altili2", kind: "asi", title: "Altılı karma (2. doz)", month: 4 },
   { key: "kpa2", kind: "asi", title: "KPA pnömokok (2. doz)", month: 4 },
   // 6. ay
