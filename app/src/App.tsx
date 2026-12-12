@@ -89,7 +89,13 @@ export default function App() {
   }, [baby?.id]);
 
   // İlk açılış: bebek bilgisi yoksa önce ayarlar
-  const showSettings = baby === null;
+  /**
+   * Yeni telefon aile koduyla girdiğinde defter buluttan inene kadar baby null kalıyor; eskiden bu durumda
+   * "Bebeğini tanıt" formu açılıyordu ve orada kaydeden anne İKİNCİ bir aile defteri yaratıyordu.
+   * Bulut açıkken ilk eşitleme bitene kadar form yerine bekleme ekranı gösteriyoruz.
+   */
+  const waitingForSync = cloudEnabled && !needLogin && baby === null && sync?.phase !== "in-sync" && sync?.phase !== "error";
+  const showSettings = baby === null && !waitingForSync;
 
   return (
     <div className="flex flex-col h-full">
@@ -159,7 +165,19 @@ export default function App() {
         <Suspense fallback={<div className="flex flex-col gap-3 pt-2"><div className="skeleton h-40" /><div className="skeleton h-24" /><div className="skeleton h-24" /></div>}>
         {needLogin ? (
           <FamilyLogin />
-        ) : baby === undefined ? null : showSettings ? (
+        ) : baby === undefined ? null : waitingForSync ? (
+          <div className="flex flex-col items-center justify-center gap-4 pt-20 text-center">
+            <div className="skeleton h-16 w-16 rounded-full" />
+            <div>
+              <div className="font-semibold">Aile defteri iniyor…</div>
+              <p className="text-sm muted mt-1">Bu telefona kayıtlar buluttan geliyor, birkaç saniye sürebilir.</p>
+            </div>
+            <p className="text-xs muted max-w-xs">
+              Defter inmeden yeni bebek kaydı açma: aynı aileye ikinci bir defter açılır ve kayıtlar bölünür.
+            </p>
+            <button className="btn text-sm" style={{ minHeight: 44 }} onClick={() => location.reload()}>Yenile</button>
+          </div>
+        ) : showSettings ? (
           <Settings />
         ) : profile && baby ? (
           <div className="fade-in"><Profile baby={baby} onClose={() => setProfile(false)} /></div>

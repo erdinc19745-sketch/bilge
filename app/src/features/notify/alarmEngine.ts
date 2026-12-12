@@ -2,7 +2,7 @@ import { APP_NAME } from "../../lib/brand";
 import { db, demoMode } from "../../db/db";
 import { keepAliveStart, keepAliveStop, keepAliveInfo, playAlarmTone, stopAlarmTone, chime } from "../noise/audioEngine";
 import { updateLockStatus } from "./lockStatus";
-import { inAlarmHours } from "./reminders";
+import { cancelReminder, inAlarmHours } from "./reminders";
 
 /**
  * Gece alarm modu. iOS web uygulaması arka planda uyur; ama ses çalıyorsa uyumaz.
@@ -101,8 +101,21 @@ async function ring(label: string, kind: string, again = 0) {
   }, 120_000);
 }
 
-export function stopRinging() { if (state.ringing) alog("durduruldu"); stopAlarmTone(); state.ringing = null; ringSeq++; emit(); if (state.armed) updateLockStatus().catch(() => undefined); }
-export function snooze(min = 10) { alog(`ertelendi ${min} dk`); stopAlarmTone(); state.ringing = null; ringSeq++; state.snoozeUntil = Date.now() + min * 60_000; emit(); }
+export function stopRinging() {
+  const kind = state.ringing?.kind;
+  if (state.ringing) alog("durduruldu");
+  stopAlarmTone(); state.ringing = null; ringSeq++; emit();
+  // Bekleyen tekrar bildirimleri de sussun: kullanıcı zaten uyandı
+  if (kind && kind !== "test" && kind !== "snooze") cancelReminder(kind).catch(() => undefined);
+  if (state.armed) updateLockStatus().catch(() => undefined);
+}
+export function snooze(min = 10) {
+  const kind = state.ringing?.kind;
+  alog(`ertelendi ${min} dk`);
+  stopAlarmTone(); state.ringing = null; ringSeq++; state.snoozeUntil = Date.now() + min * 60_000; emit();
+  // Erteleme uygulama içinde sayılır; sunucudaki tekrar bildirimleri iptal edilir
+  if (kind && kind !== "test" && kind !== "snooze") cancelReminder(kind).catch(() => undefined);
+}
 
 /** Kullanıcı dokunuşuyla çağrılmalı */
 export async function armAlarm() {

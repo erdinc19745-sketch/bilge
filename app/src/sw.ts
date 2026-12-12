@@ -15,15 +15,19 @@ precacheAndRoute(self.__WB_MANIFEST);
 // Sunucudan gelen push → bildirim
 self.addEventListener("push", (e) => {
   const d = (e.data?.json() ?? {}) as { title?: string; body?: string; tag?: string; url?: string };
-  e.waitUntil(
-    self.registration.showNotification(d.title ?? APP_NAME, {
+  e.waitUntil((async () => {
+    // Uygulama önde açıksa alarm motoru zaten çalıyor; bildirimi sessiz göster ki aynı an iki ses olmasın.
+    const wins = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+    const foreground = wins.some((c) => (c as WindowClient).visibilityState === "visible");
+    await self.registration.showNotification(d.title ?? APP_NAME, {
       body: d.body,
       icon: "/icon-192.png",
       badge: "/icon-192.png",
       tag: d.tag,
+      silent: foreground,
       data: d,
-    }),
-  );
+    });
+  })());
 });
 
 // Bildirime dokununca uygulamayı öne getir

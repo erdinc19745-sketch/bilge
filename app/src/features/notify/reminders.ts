@@ -106,6 +106,19 @@ export async function syncReminders(baby: Baby, recent: BabyEvent[], meds: Medic
   }
 }
 
+/**
+ * Bir hatırlatmanın bekleyen push'larını iptal eder ve kaydı siler.
+ * Alarmı "Durdur" ya da "Ertele" diyen kullanıcı, dakikalar sonra gelen tekrar bildirimlerini de susturmuş olur.
+ */
+export async function cancelReminder(kind: string): Promise<void> {
+  try {
+    const r = await db.reminders.get(kind);
+    if (!r) return;
+    if (r.msgId) await api({ action: "cancel", msgId: r.msgId });
+    await db.reminders.delete(kind);
+  } catch { /* ağ yoksa bir sonraki eşitlemede düzelir */ }
+}
+
 async function api(body: unknown): Promise<{ msgId?: string } | null> {
   const r = await fetch("/api/remind", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
   if (r.status === 401) await refreshSession(); // eski cihaz: çerezi yenile, sonraki denemede çalışır

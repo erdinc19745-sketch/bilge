@@ -43,7 +43,8 @@ export default async function handler(req: Req, res: Res) {
           body: {
             title: String(b.title ?? APP_NAME),
             body: i === 0 ? String(b.body ?? "") : `${String(b.body ?? "")} (tekrar ${i + 1}/${repeat.length} — uygulamayı açınca durur)`,
-            tag: i === 0 ? String(b.tag ?? "bilge") : `${String(b.tag ?? "bilge")}-${i}`,
+            // Aynı etiket: tekrar bildirimleri üst üste yığılmaz, sonuncusu öncekinin yerini alır
+            tag: String(b.tag ?? "bilge"),
             subs,
           },
           notBefore: Math.max(Math.floor(at / 1000) + off, Math.floor(Date.now() / 1000) + 5),
