@@ -9,6 +9,7 @@ import { fmtDuration } from "../../lib/time";
 import { percentile, zScore } from "../growth/percentile";
 import { weightAssessment } from "./weightAssessment";
 import { FEVER_SOURCE, feverVerdict } from "./fever";
+import { gainVerdict, MIN_INTERVAL_DAYS } from "./weightGain";
 
 /**
  * "Her şey yolunda mı?" — son 24 saat / 7 gün ve tartılar, yaşa göre yayımlanmış eşiklerle karşılaştırılır.
@@ -24,11 +25,11 @@ const SOURCES: Record<string, string> = {
   SB: "T.C. Sağlık Bakanlığı, Bebek-Çocuk-Ergen İzlem Protokolleri (2018): 24 saatte ≥8 emme; 1 günden büyük bebek günde ≥6 idrar.",
   AAP_FEED: "AAP HealthyChildren.org — How Often and How Much Should Your Baby Eat: yenidoğan günde 8-12 kez.",
   AAP_DIAPER: "AAP HealthyChildren.org — Baby's First Days: Bowel Movements & Urination: 1. gün 1-2 ıslak bez, 5-7. günden sonra ≥6; ilk günlerde günde 3-4 kaka.",
-  AAP_WEIGHT: "AAP / WHO: doğumdan sonra %7-10'a kadar kayıp normal, 10-14. günde doğum kilosuna dönüş; sonra ilk 4-6 ay 140-200 g/hafta (20-30 g/gün).",
+  AAP_WEIGHT: "AAP / WHO: doğumdan sonra %7-10'a kadar kayıp normal, 10-14. günde doğum kilosuna dönüş. Sonraki artış WHO kilo artış standardına göre değerlendirilir: ortanca ilk 3 ayda ~24 g/gün, 5-6. ayda ~13, 8-9. ayda ~9 (kız); ortancanın altında olmak tek başına sorun değildir.",
   WHO: "WHO Child Growth Standards (2006): persentil ve z-skor.",
   NSF: "National Sleep Foundation (2015): 0-3 ay 14-17 sa, 4-11 ay 12-15 sa (uygun aralık; 11-19 / 10-18 kabul edilebilir).",
   AAP_FEVER: FEVER_SOURCE,
-  SB_DVIT: "Sağlık Bakanlığı: 15. günden 1 yaşına kadar her gün 400 IU D vitamini.",
+  SB_DVIT: "T.C. Sağlık Bakanlığı D Vitamini Uygulama Rehberi: yaşamın ilk günlerinden başlayarak 1 yaşına kadar her gün 400 IU (3 damla); başlamak için haftalar beklenmez. 1 yaşından sonra 600 IU. (İzlem protokolünde D vitamini 2. izlemde, ilk 48 saatte anneye verilir.)",
   TND: "Türk Neonatoloji Derneği, Yenidoğan Sarılıklarında Yaklaşım, İzlem ve Tedavi Rehberi: taburculuk yaşına göre 72/96/120. saat kontrol; term >2 hafta uzamış sarılık; açık kaka + koyu idrar → kolestaz.",
   TAIWAN: "Kaka rengi kartı (Tayvan Ulusal Tarama, Japonya): soluk/kil rengi → biliyer atrezi şüphesi, 60 gün içinde tanı kritik.",
 };
@@ -54,12 +55,20 @@ export default function Assessment({ baby }: { baby: Baby }) {
 
   /* 1) Beslenme sıklığı (24 sa) */
   const feeds24 = events.filter((e) => (e.type === "emzirme" || e.type === "biberon") && last24(e)).length;
-  if (ageMonths < 6) {
-    const target = ageMonths < 3 ? 8 : 6;
+  if (ageMonths < 3) {
+    // Yayımlanmış sayı yalnız ilk aylar için var: SB "24 saatte ≥8 emme", AAP "yenidoğan 8-12".
     rows.push({
       icon: "baby", tone: "emzirme", title: "Beslenme (24 sa)", value: `${feeds24} kez`, src: "SB, AAP_FEED",
-      status: !has(["emzirme", "biberon"]) ? "veri-yok" : feeds24 >= target ? "iyi" : feeds24 >= target - 2 ? "izle" : "dikkat",
-      note: ageMonths < 3 ? "beklenen 8-12; 6-7 ise izle, ≤5 ise hekime söyle (uykucu bebek 3 saatte bir uyandırılır)" : "beklenen ≥6",
+      status: !has(["emzirme", "biberon"]) ? "veri-yok" : feeds24 >= 8 ? "iyi" : feeds24 >= 6 ? "izle" : "dikkat",
+      note: "beklenen 8-12; 6-7 ise izle, ≤5 ise hekime söyle (uykucu bebek 3 saatte bir uyandırılır)",
+    });
+  } else if (ageMonths < 6) {
+    // 3-6 ay için kaynaklarda sayı yok; AAP 6. ayda biberonla beslenen bebek için 4-5 öğünden söz ediyor.
+    // Uydurma eşikle "dikkat" vermek yerine sayıyı bilgi olarak gösteriyoruz: bu yaşta ıslak bez ve kilo belirleyici.
+    rows.push({
+      icon: "baby", tone: "emzirme", title: "Beslenme (24 sa)", value: `${feeds24} kez`, src: "AAP_FEED",
+      status: !has(["emzirme", "biberon"]) ? "veri-yok" : "iyi",
+      note: "bu yaş için yayımlanmış bir sayı eşiği yok (AAP 6. ayda 4-5 öğünden söz eder) — ıslak bez sayısı ve kilo alımı daha belirleyici",
     });
   }
 
@@ -79,7 +88,7 @@ export default function Assessment({ baby }: { baby: Baby }) {
   rows.push({
     icon: "poo", tone: "bez", title: "Kaka", value: `${poo24} / 24 sa`, src: "AAP_DIAPER, TAIWAN",
     status: pale ? "dikkat" : !has("bez") ? "veri-yok" : ageDays < 28 ? (poo24 >= 1 ? "iyi" : poo48 >= 1 ? "izle" : "dikkat") : "iyi",
-    note: pale ? "soluk / kil rengi kayıt var — aynı gün hekime (safra yolu taraması)" : ageDays < 28 ? "ilk haftalarda günde 3-4 olağan; 48 saat yoksa hekime söyle" : "6 haftadan sonra anne sütüyle günlerce olmayabilir; yumuşaksa normaldir",
+    note: pale ? "soluk / kil rengi kayıt var — aynı gün hekime (safra yolu taraması)" : ageDays < 28 ? "ilk haftalarda günde 3-4 olağan; 48 saat yoksa hekime söyle" : "4-6 haftadan sonra anne sütüyle beslenen bebekte günlerce olmayabilir; kaka yumuşak, emme ve kilo alımı düzenliyse normaldir (AAP)",
   });
 
   /* 4) Uyku (dünkü toplam) — kayıt eksikliği çok olası: yalnızca izle */
@@ -107,19 +116,17 @@ export default function Assessment({ baby }: { baby: Baby }) {
       status = birthAssessment.status;
       note = birthAssessment.note;
     } else {
-      // Son iki ölçüm arası artış hızı; kısa aralık gürültülü
+      // Son iki ölçüm arası artış hızı. Eşikler weightGain.ts'te: yanlış alarm üretmemek için "dikkat"
+      // yalnız kilo kaybında ya da WHO P3 altında verilir (bkz. o dosyadaki gerekçe).
       let i = w.length - 2;
-      while (i > 0 && differenceInDays(last.at, w[i].at) < 5) i--;
+      while (i > 0 && differenceInDays(last.at, w[i].at) < MIN_INTERVAL_DAYS) i--;
       const prev = w[i];
       const days = Math.max(1, differenceInDays(last.at, prev.at));
       const perDay = (last.weightG! - prev.weightG!) / days;
-      const target = ageMonths < 4 ? 20 : ageMonths < 6 ? 15 : ageMonths < 12 ? 8 : 5;
       value = `${perDay >= 0 ? "+" : ""}${Math.round(perDay)} g/gün (${days} günde) · P${z == null ? "?" : percentile(z)}`;
-      if (days < 5) { status = "izle"; note = "iki tartı arası 5 günden kısa; artış hızı için en az 1 hafta ara beklenir"; }
-      else if (perDay >= target) note = `beklenen ≥ ${target} g/gün (${ageMonths < 4 ? "140-200 g/hafta" : "yaşa göre"})`;
-      else if (perDay >= target * 0.7) { status = "izle"; note = `beklenenin (${target} g/gün) biraz altında; bir sonraki tartıda tekrar bak`; }
-      else { status = "dikkat"; note = `beklenenin (${target} g/gün) belirgin altında — hekime söyle; aynı tartı, çıplak, aynı saat önemli`; }
-      if (z != null && z < -2) { status = "dikkat"; note += " · WHO'ya göre P3'ün altında"; }
+      const v = gainVerdict(perDay, days, ageMonths);
+      status = v.status; note = v.note;
+      if (z != null && z < -2) { status = "dikkat"; note += " · WHO'ya göre P3'ün altında, hekime söyle"; }
     }
     rows.push({ icon: "ruler", tone: "accent", title: "Kilo", value, status, note, src: "AAP_WEIGHT, WHO" });
   } else {
@@ -131,17 +138,22 @@ export default function Assessment({ baby }: { baby: Baby }) {
   const jl = events.filter((e) => e.type === "sarilik").sort((a, b) => b.start - a.start)[0];
   if (jl && ageDays <= 28) {
     const z = jl.zone ?? 0;
+    // TND: gözle değerlendirme güvenilir değil; sarı görünen bebekte bilirubin ölçülmeli. Görülen her sarılık
+    // "dikkat" sayılır, bölge yalnız aciliyeti belirler.
     rows.push({ icon: "sun", tone: "biberon", title: "Sarılık", value: z ? `bölge ${z}` : "yok", src: "TND",
-      status: z >= 3 || (z > 0 && ageDays >= 14) ? "dikkat" : z > 0 ? "izle" : "iyi",
-      note: z >= 3 ? "kol-bacak/avuç içine inmiş: bugün hekim, bilirubin ölçümü" : z > 0 && ageDays >= 14 ? "14 günü geçen sarılık: hekime söyle (uzamış sarılık)" : z > 0 ? "yüz/gövdede; gün ışığında günlük izle, kol-bacağa inerse hekim" : "gözlemde sarılık yok" });
+      status: z > 0 ? "dikkat" : "iyi",
+      note: z >= 3 ? "kol-bacak/avuç içine inmiş: bugün hekim, bilirubin ölçümü"
+        : z > 0 && ageDays >= 14 ? "14 günü geçen sarılık: hekime söyle (uzamış sarılık), bilirubin ölçülmeli"
+        : z > 0 ? "sarı görünüyorsa bilirubin ölçülmeli (gözle bakmak düzeyi göstermez)"
+        : "gözlemde sarılık yok — gözle bakmak bilirubin yüksekliğini dışlamaz" });
   }
 
-  /* 6) D vitamini (15. günden itibaren) */
-  if (ageDays >= 15) {
+  /* 6) D vitamini — ilk günlerden itibaren (SB rehberi) */
+  if (ageDays >= 2) {
     const dvitToday = events.some((e) => e.type === "ilac" && e.medName === "D vitamini" && e.start >= day0);
     const dvit7 = new Set(events.filter((e) => e.type === "ilac" && e.medName === "D vitamini").map((e) => startOfDay(e.start).getTime())).size;
     rows.push({ icon: "pill", tone: "accent", title: "D vitamini", value: `${dvitToday ? "bugün verildi" : "bugün henüz yok"} · ${dvit7}/7 gün`, src: "SB_DVIT",
-      status: dvitToday ? "iyi" : new Date().getHours() < 14 ? "iyi" : dvit7 >= 5 ? "izle" : "dikkat", note: "günde 400 IU (3 damla), 1 yaşına kadar her gün; kaçan gün telafi edilmez, ertesi gün normal doz" });
+      status: dvitToday ? "iyi" : new Date().getHours() < 14 ? "iyi" : dvit7 >= 5 ? "izle" : "dikkat", note: "günde 400 IU (3 damla), 1 yaşına kadar her gün. Son 7 günün sayımı genel öneridir, Bakanlık rehberinde böyle bir eşik yok." });
   }
 
   /* 7) Ateş (24 sa) — yaşa göre AAP eşikleri; düşük ısı da yenidoğanda önemli */

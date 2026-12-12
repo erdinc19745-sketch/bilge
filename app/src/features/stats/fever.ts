@@ -15,7 +15,10 @@ export const FEVER_SOURCE =
   "NICE NG143 (ateşli çocuk trafik ışığı: <3 ay ≥38 °C kırmızı, 3-6 ay ≥39 °C amber, 6 ay+ derece tek başına yeterli değil), " +
   "NICE NG194 kırmızı bayraklar (≥38 °C / <36 °C), AAP: 3 aydan küçükte ≥38 °C acil.";
 
-/** Rektal/kulak ölçümüne göre eşikler; koltuk altı ~0,5 °C düşük okur (kart notunda yazılı). */
+/**
+ * NICE NG143 (1.1.1-1.1.3): 0-5 yaşta rektal ve oral ölçüm rutin kullanılmaz. 4 haftadan küçükte elektronik
+ * koltuk altı; 4 hafta - 5 yaş arasında koltuk altı ya da kulaktan kızılötesi. Aşağıdaki eşikler bu yollara göredir.
+ */
 export const FEVER_C = 38.0;
 export const HIGH_FEVER_C = 39.0;
 export const HYPOTHERMIA_C = 36.0;
@@ -41,10 +44,12 @@ export function feverVerdict(ageMonths: number, maxTempC: number, minTempC = max
   if (ageMonths < 3) {
     if (maxTempC >= FEVER_C) return { status: "dikkat", note: "3 aydan küçükte ≥ 38,0 °C: hemen hekim/acil (NICE kırmızı bayrak)." };
     if (maxTempC >= 37.5) return { status: "izle", note: "37,5-37,9 °C: tekrar ölç, bebeğin emmesine ve uyanıklığına bak." };
-    return { status: "iyi", note: "Eşik 38,0 °C (rektal); koltuk altı ölçümü ~0,5 °C düşük okur." };
+    return { status: "iyi", note: "Eşik 38,0 °C. Ölçüm: 4 haftadan küçükte elektronik koltuk altı, sonrasında koltuk altı ya da kulaktan (NICE)." };
   }
   if (maxTempC >= HIGH_FEVER_C) {
-    return { status: "dikkat", note: `≥ 39,0 °C: aynı gün hekime başvur${ageMonths < 6 ? " (NICE 3-6 ay amber)" : ""}.` };
+    return ageMonths < 6
+      ? { status: "dikkat", note: "≥ 39,0 °C (3-6 ay): aynı gün hekime başvur — NICE'ta en az orta risk." }
+      : { status: "dikkat", note: "≥ 39,0 °C: hekime danış. NICE: 6 aydan büyükte derece tek başına ciddiyeti göstermez; emme, uyanıklık, genel durum ve ateşin kaç gündür sürdüğü belirleyicidir." };
   }
   if (maxTempC >= FEVER_C) {
     return {
@@ -55,5 +60,5 @@ export function feverVerdict(ageMonths: number, maxTempC: number, minTempC = max
     };
   }
   if (maxTempC >= 37.5) return { status: "izle", note: "37,5-37,9 °C: tekrar ölç, genel duruma bak." };
-  return { status: "iyi", note: "Eşik 38,0 °C (rektal); koltuk altı ölçümü ~0,5 °C düşük okur." };
+  return { status: "iyi", note: "Eşik 38,0 °C. Ölçüm: 4 haftadan küçükte elektronik koltuk altı, sonrasında koltuk altı ya da kulaktan (NICE)." };
 }

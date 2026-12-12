@@ -2,7 +2,7 @@ import type { BabyEvent } from "../../db/types";
 
 /**
  * Uyku penceresi tahmini ("SweetSpot"ın yerlisi).
- * 1) Yaşa göre uyanık kalma penceresi (Huckleberry, ilk yıl beklentileri):
+ * 1) Yaşa göre uyanık kalma penceresi (yaygın ebeveyn kaynakları, ilk yıl beklentileri):
  *    0-2 ay 30-90 dk · 3 ay 60-120 · 4-5 ay 90-150 · 6 ay 120-180 · 7-9 ay 150-210 · 10-12 ay 180-240
  * 2) Son 5 günün kişisel örüntüsü: uyanma→uyku arası sürelerin medyanı (≥5 örnekle).
  * Tahmin = kişisel medyan varsa ikisinin harmanı (yaş bandına kırpılmış), yoksa yaş bandı.
@@ -10,12 +10,12 @@ import type { BabyEvent } from "../../db/types";
 export interface AgeWindow { minMin: number; maxMin: number; naps: string; total: string }
 
 export function ageWindow(ageMonths: number): AgeWindow {
-  if (ageMonths < 2.5) return { minMin: 30, maxMin: 90, naps: "4-5 uyku", total: "16-17 sa" };
-  if (ageMonths < 3.5) return { minMin: 60, maxMin: 120, naps: "4 uyku", total: "14,5-15 sa" };
-  if (ageMonths < 5.5) return { minMin: 90, maxMin: 150, naps: "3-4 uyku", total: "14,5-15 sa" };
-  if (ageMonths < 6.5) return { minMin: 120, maxMin: 180, naps: "3 uyku", total: "≥14 sa" };
-  if (ageMonths < 9.5) return { minMin: 150, maxMin: 210, naps: "2-3 uyku", total: "≥14 sa" };
-  return { minMin: 180, maxMin: 240, naps: "2 uyku", total: "≈13 sa" };
+  if (ageMonths < 2.5) return { minMin: 30, maxMin: 90, naps: "4-5 uyku", total: "14-17 sa (NSF)" };
+  if (ageMonths < 3.5) return { minMin: 60, maxMin: 120, naps: "4 uyku", total: "12-16 sa (AASM)" };
+  if (ageMonths < 5.5) return { minMin: 90, maxMin: 150, naps: "3-4 uyku", total: "12-16 sa (AASM)" };
+  if (ageMonths < 6.5) return { minMin: 120, maxMin: 180, naps: "3 uyku", total: "12-16 sa (AASM)" };
+  if (ageMonths < 9.5) return { minMin: 150, maxMin: 210, naps: "2-3 uyku", total: "12-16 sa (AASM)" };
+  return { minMin: 180, maxMin: 240, naps: "2 uyku", total: "11-14 sa (NSF)" };
 }
 
 /** Son N günde gözlenen uyanıklık süreleri (dk): bir uykunun bitişi → sonraki uykunun başlangıcı */

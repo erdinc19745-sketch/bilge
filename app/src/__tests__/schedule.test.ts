@@ -19,7 +19,10 @@ describe("buildSchedule regression", () => {
   it("preserves explicit dates for all doses, screenings and follow-ups", () => {
     expect(dates("2026-09-09")).toEqual({
       hepb1: "2026-09-09", izlem1: "2026-09-09", izlem2: "2026-09-11",
-      topuk: "2026-09-13", izlem3: "2026-09-24", dvit: "2026-09-24",
+      topuk: "2026-09-13", izlem3: "2026-09-24",
+      // D vitamini 15. günden 1. güne alındı: Bakanlık D Vitamini Uygulama Rehberi yaşamın ilk günlerinde
+      // başlatıyor, "2-3 hafta beklemeye gerek yoktur" diyor. Eski tarih (2026-09-24) rehberle çelişiyordu.
+      dvit: "2026-09-10",
       kalca: "2026-10-09", izlem4: "2026-10-20",
       izlem5: "2026-11-09", bcg: "2026-11-09", altili1: "2026-11-09", kpa1: "2026-11-09",
       izlem6: "2026-12-09",

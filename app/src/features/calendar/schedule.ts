@@ -1,5 +1,6 @@
 import { addDays, addMonths, parseISO } from "date-fns";
 
+// HER YIL KONTROL ET: Bakanlık takvimi genelde 1 Eylül'de güncelleniyor (asi.saglik.gov.tr).
 // Türkiye: Sağlık Bakanlığı Ulusal Çocukluk Dönemi Aşılama Takvimi (2026, 1 Eylül 2026 güncellemesi;
 // kaynaklar/sb-asi-karti-2026.pdf ile satır satır doğrulandı) + aile hekimi bebek izlem protokolü (2018).
 
@@ -21,9 +22,9 @@ const DEFS: Def[] = [
   { key: "hepb1", kind: "asi", title: "Hepatit B (1. doz)", day: 0 },
   { key: "izlem1", kind: "izlem", title: "1. izlem (hastanede)", detail: "Fizik muayene, işitme taraması", day: 0 },
   { key: "izlem2", kind: "izlem", title: "2. izlem (48 saat)", day: 2 },
-  { key: "topuk", kind: "tarama", title: "Topuk kanı", detail: "Fenilketonüri, hipotiroidi, biyotinidaz, kistik fibrozis, SMA", day: 4, window: 2 },
+  { key: "topuk", kind: "tarama", title: "Topuk kanı", detail: "Bakanlık Yenidoğan Tarama Programı: fenilketonüri, hipotiroidi, biyotinidaz, kistik fibrozis, SMA ve programa eklenen diğer hastalıklar. Kan 3-5. günde alınır; güncel kapsamı aile hekimine sor", day: 4, window: 2 },
   { key: "izlem3", kind: "izlem", title: "3. izlem (15. gün)", detail: "13-17. günler", day: 15, window: 2 },
-  { key: "dvit", kind: "ilac", title: "D vitamini başlangıcı", detail: "Günde 400 IU (3 damla) — 1 yaşına kadar", day: 15 },
+  { key: "dvit", kind: "ilac", title: "D vitamini başlangıcı", detail: "Günde 400 IU (3 damla) — 1 yaşına kadar; Bakanlık rehberi ilk günlerden başlatır", day: 1 },
   { key: "kalca", kind: "tarama", title: "Kalça ultrasonu", detail: "Gelişimsel kalça displazisi taraması, 3-6. hafta", day: 30, window: 10 },
   { key: "izlem4", kind: "izlem", title: "4. izlem (41. gün)", detail: "36-46. günler; gelişim değerlendirmesi", day: 41, window: 5 },
   // 2. ay

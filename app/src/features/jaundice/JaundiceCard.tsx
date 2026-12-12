@@ -37,7 +37,12 @@ export default function JaundiceCard({ baby, recent, onDone }: { baby: Baby; rec
 
   // Uyarı mantığı
   const warnings: string[] = [];
-  if (lastZone && lastZone >= 3) warnings.push("Sarılık kol-bacaklara/avuç içine inmiş görünüyor — bugün hekime, bilirubin ölçümü gerekebilir.");
+  // TND rehberi (madde 4): "Sarılığın gözle değerlendirilmesi güvenilir değildir. Sarı görünen bebekte
+  // bilirubin tayini yapılmalıdır." Bu yüzden görülen HER sarılık hekime/ölçüme yönlendirilir; bölge yalnız
+  // aciliyeti değiştirir, "hafif sarılık, evde izle" denmez.
+  if (lastZone && lastZone >= 3) warnings.push("Sarılık kol-bacaklara/avuç içine inmiş görünüyor — bugün hekime, bilirubin ölçümü gerekir.");
+  else if (lastZone) warnings.push("Sarı görünüyorsa bilirubin ölçülmelidir (TND): gözle bakmak bilirubin düzeyini göstermez. Aile hekimine/hastaneye başvur.");
+  if (lastZone && ageHours < 24) warnings.push("İlk 24 saatte görülen sarılık aksi kanıtlanana kadar patolojik sayılır (TND) — hemen hekim.");
   if (lastZone && ageDays >= 14) warnings.push("14. günü geçen sarılık 'uzamış sarılık' sayılır: aile hekimine söyle (çoğu anne sütü sarılığıdır, emzirme kesilmez; ama açık kaka/koyu idrar araştırılır).");
   const paleStool = recent.some((e) => e.type === "bez" && e.stoolColor && e.stoolColor <= 3);
   if (lastZone && paleStool) warnings.push("Sarılık + soluk renkli kaka: aynı gün hekim (safra yolu değerlendirmesi).");
