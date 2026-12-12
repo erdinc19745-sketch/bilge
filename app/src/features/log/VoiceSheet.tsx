@@ -89,14 +89,12 @@ export default function VoiceSheet({ onSaved }: { onSaved: (label: string, undo?
   const resultsRef = useRef(results); resultsRef.current = results;
 
   const clearTimers = () => { window.clearTimeout(timer.current); window.clearInterval(tick.current); setProgress(0); };
-  const [unparsed, setUnparsed] = useState<string[]>(getUnparsed);
-  const [unOpen, setUnOpen] = useState(false);
   const close = () => {
     clearTimers();
     setAnswer("");
     // Anlaşılmadan kapatılan cümleyi biriktir (not olarak kaydedilse de)
     const cur = resultsRef.current;
-    if (text.trim().length >= 3 && (cur.length === 0 || cur.some((p) => p.kind === "add" && p.event.type === "not"))) { addUnparsed(text.trim()); setUnparsed(getUnparsed()); }
+    if (text.trim().length >= 3 && (cur.length === 0 || cur.some((p) => p.kind === "add" && p.event.type === "not"))) addUnparsed(text.trim());
     setOpen(false); setText(""); setResults([]); setHint(""); setListening(false); inputRef.current?.blur();
   };
 
@@ -220,20 +218,6 @@ export default function VoiceSheet({ onSaved }: { onSaved: (label: string, undo?
               ))}
             </div>
           </>
-        )}
-        {!text && unparsed.length > 0 && (
-          <div className="text-[11px] muted">
-            <button className="underline" onClick={() => setUnOpen((v) => !v)}>Anlaşılmayanlar ({unparsed.length}) {unOpen ? "▲" : "▼"}</button>
-            {unOpen && (
-              <div className="mt-1 flex flex-col gap-1">
-                <ul className="list-disc pl-4">{unparsed.slice().reverse().map((u, i) => <li key={i}>“{u}”</li>)}</ul>
-                <div className="flex gap-3">
-                  <button className="underline" onClick={() => { navigator.clipboard?.writeText(unparsed.join("\n")); }}>kopyala (bana gönder, kalıp eklerim)</button>
-                  <button className="underline" onClick={() => { try { localStorage.removeItem(UNPARSED); } catch { /* */ } setUnparsed([]); }}>temizle</button>
-                </div>
-              </div>
-            )}
-          </div>
         )}
         {!text && IOS && (
           <div className="text-[11px] muted">

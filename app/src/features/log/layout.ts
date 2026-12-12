@@ -19,7 +19,7 @@ export const BLOCK_LABEL: Record<Block, string> = {
   aktivite: "Aktivite (karın üstü, banyo, dışarı)",
   uykusesi: "Uyku sesi",
   anne: "Anne paneli",
-  baba: "Gece nöbeti & giderler",
+  baba: "Gece nöbeti",
 };
 // "ses" artık blok değil: sesli kayıt Kayıt ekranındaki yüzen 🎤 düğmesinde (eski düzen kayıtlarından süzülür)
 const DEFAULT_ORDER: Block[] = ["emzirme", "biberon", "bez", "uyku", "sagma", "uykusesi", "ates-dvit", "belirti", "ilaclar", "olcum", "sarilik", "gelisim", "aktivite", "ekgida", "bilgi", "ailedurum", "anne", "baba"];

@@ -337,9 +337,9 @@ export default function QuickLog() {
     ),
     baba: baby ? (
       <>
-        <div className="section-title">Nöbet · giderler</div>
-        <ActionTile k="baba" lit={lit} icon="clock" tone="uyku" title="Gece nöbeti & giderler" sub="kim kaç kez kalktı, bu gece nöbetçi, aylık harcama" right={<Icon name="chevronRight" size={18} />} onTap={() => setFatherOpen(true)} />
-        {fatherOpen && <Suspense fallback={null}><FatherPage baby={baby} onClose={() => setFatherOpen(false)} /></Suspense>}
+        <div className="section-title">Nöbet</div>
+        <ActionTile k="baba" lit={lit} icon="clock" tone="uyku" title="Gece nöbeti" sub="son 7 gecede kim kalktı, annenin uykusu" right={<Icon name="chevronRight" size={18} />} onTap={() => setFatherOpen(true)} />
+        {fatherOpen && <Suspense fallback={null}><FatherPage onClose={() => setFatherOpen(false)} /></Suspense>}
       </>
     ) : null,
   };
