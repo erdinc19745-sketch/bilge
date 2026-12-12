@@ -21,6 +21,12 @@ import { gainVerdict, MIN_INTERVAL_DAYS } from "./weightGain";
 type Status = "iyi" | "izle" | "dikkat" | "veri-yok";
 interface Row { icon: IconName; tone: "uyku" | "emzirme" | "bez" | "biberon" | "accent" | "danger" | "muted"; title: string; value: string; status: Status; note?: string; src: string }
 
+/**
+ * Kaynakların en son ne zaman asıl belgeyle karşılaştırıldığı. Takip kütüğü: kaynaklar/KAYNAK-KUTUGU.md
+ * (hangi kural hangi belgeye dayanıyor, ne sıklıkla kontrol edilmeli).
+ */
+export const SOURCES_CHECKED = "12 Aralık 2026";
+
 const SOURCES: Record<string, string> = {
   SB: "T.C. Sağlık Bakanlığı, Bebek-Çocuk-Ergen İzlem Protokolleri (2018): 24 saatte ≥8 emme; 1 günden büyük bebek günde ≥6 idrar.",
   AAP_FEED: "AAP HealthyChildren.org — How Often and How Much Should Your Baby Eat: yenidoğan günde 8-12 kez.",
@@ -195,9 +201,16 @@ export default function Assessment({ baby }: { baby: Baby }) {
         <button className="underline ml-1" onClick={() => setShowSrc((v) => !v)}>{showSrc ? "kaynakları gizle" : "kaynaklar"}</button>
       </div>
       {showSrc && (
-        <ul className="text-[10px] muted flex flex-col gap-1 pl-3 list-disc">
-          {Object.values(SOURCES).map((s, i) => <li key={i}>{s}</li>)}
-        </ul>
+        <>
+          <ul className="text-[10px] muted flex flex-col gap-1 pl-3 list-disc">
+            {Object.values(SOURCES).map((s, i) => <li key={i}>{s}</li>)}
+          </ul>
+          {/* Kaynakların ne zaman doğrulandığı görünsün: eşikler yıllar içinde değişiyor (özellikle aşı takvimi) */}
+          <p className="text-[10px] muted">
+            Kaynaklar son olarak <b>{SOURCES_CHECKED}</b> tarihinde yayımlanmış belgelerle karşılaştırıldı.
+            Aşı takvimi Sağlık Bakanlığı tarafından genelde her yıl 1 Eylül'de güncellenir.
+          </p>
+        </>
       )}
     </section>
   );

@@ -1,6 +1,9 @@
 import { addDays, addMonths, parseISO } from "date-fns";
 
 // HER YIL KONTROL ET: Bakanlık takvimi genelde 1 Eylül'de güncelleniyor (asi.saglik.gov.tr).
+// Son doğrulama 12 Ara 2026: kaynaklar/sb-asi-karti-2026.pdf 200 dpi görüntüye çevrilip gözle okundu,
+// aşağıdaki 10 aşı satırının tamamı kartla birebir eşleşti. Hepatit B'nin 2. ve 3. dozu ayrı değil,
+// altılı karmanın (DaBT-İPA-Hib-HepB) içinde. Rotavirüs ulusal takvimde yok. Kütük: kaynaklar/KAYNAK-KUTUGU.md
 // Türkiye: Sağlık Bakanlığı Ulusal Çocukluk Dönemi Aşılama Takvimi (2026, 1 Eylül 2026 güncellemesi;
 // kaynaklar/sb-asi-karti-2026.pdf ile satır satır doğrulandı) + aile hekimi bebek izlem protokolü (2018).
 
