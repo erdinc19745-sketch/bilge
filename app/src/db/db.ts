@@ -107,22 +107,36 @@ export async function ensureFamilyRealm(): Promise<string | undefined> {
  * anında bitirir (ayrıca "Uyandı"ya basmak gerekmez). Sonuç consumeAutoWake() ile alınır (toast + geri al).
  */
 const AWAKE_TYPES = new Set<BabyEvent["type"]>(["emzirme", "biberon", "bez", "ekgida"]);
-let lastAutoWake: { id: string; sleptMs: number } | null = null;
+let lastAutoWake: { id: string; sleptMs: number; at: number } | null = null;
+
+/**
+ * Bayrağı okuyan tek yer kaydı alan ekranın kendi "kaydedildi" mesajı; bu mesaj addEvent'ten hemen sonra
+ * gösterilir. Geçmişe kayıt (AddPast), düzenleme ve sesli kayıt gibi yollar bayrağı okumadığı için eskiden
+ * asılı kalıyordu: sonraki "Emzirmeyi bitir" onu okuyup yanlışlıkla "uyandı" diyor ve Geri al bambaşka bir
+ * uykuyu yeniden açıyordu. Bayat bayrağı yok saymak için kısa bir tazelik penceresi var.
+ */
+const AUTO_WAKE_FRESH_MS = 2000;
+export const autoWakeFresh = (stamp: number, now = Date.now()) => now - stamp <= AUTO_WAKE_FRESH_MS;
 export async function wakeIfSleeping(at = Date.now()): Promise<{ id: string; sleptMs: number } | null> {
   const running = (await db.events.where("type").equals("uyku").reverse().sortBy("start")).find((e) => e.end == null);
   if (!running || running.start > at) return null;
   await db.events.update(running.id, { end: at, updatedAt: Date.now() });
   return { id: running.id, sleptMs: at - running.start };
 }
-/** Son addEvent'in otomatik bitirdiği uyku (bir kez okunur) */
-export function consumeAutoWake() { const w = lastAutoWake; lastAutoWake = null; return w; }
+/** Son addEvent'in otomatik bitirdiği uyku (bir kez okunur; bayatlamışsa yok sayılır) */
+export function consumeAutoWake() {
+  const w = lastAutoWake;
+  lastAutoWake = null;
+  return w && autoWakeFresh(w.at) ? { id: w.id, sleptMs: w.sleptMs } : null;
+}
 
 /** Yeni olay ekle (tek satırlık kayıtlar: bez, biberon, ateş, ilaç) */
 export async function addEvent(e: Omit<BabyEvent, "id" | "createdAt" | "updatedAt" | "realmId">) {
   const now = Date.now();
   const realmId = await familyRealmId();
   const id = uid();
-  lastAutoWake = AWAKE_TYPES.has(e.type) ? await wakeIfSleeping(e.start) : null;
+  const woke = AWAKE_TYPES.has(e.type) ? await wakeIfSleeping(e.start) : null;
+  lastAutoWake = woke ? { ...woke, at: Date.now() } : null;
   await db.events.add({ ...e, id, createdAt: now, updatedAt: now, realmId, by: getRole() || undefined });
   return id; // "Geri al" için
 }

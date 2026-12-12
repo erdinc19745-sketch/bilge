@@ -15,6 +15,7 @@ const WINDOW_MS = 48 * 3600_000;
 
 export default function VaccineCard({ baby, onFever }: { baby: Baby; onFever: () => void }) {
   const done = useLiveQuery(() => db.scheduleDone.toArray(), []) ?? [];
+  const [open, setOpen] = useState(false); // uzun bilgi metni varsayılan katlı
   const [hidden, setHidden] = useState<string>(() => { try { return localStorage.getItem("bilge.vaccineSeen") ?? ""; } catch { return ""; } });
   const now = Date.now();
   const items = buildSchedule(baby.birthDate).filter((i) => i.kind === "asi");
@@ -36,17 +37,21 @@ export default function VaccineCard({ baby, onFever }: { baby: Baby; onFever: ()
         <div className="font-semibold text-sm">💉 Aşı sonrası takip <span className="muted font-normal text-xs">· {fmtDuration(left)} daha</span></div>
         <button className="text-xs muted underline" onClick={() => { try { localStorage.setItem("bilge.vaccineSeen", sig); } catch { /* */ } setHidden(sig); }}>tamam</button>
       </div>
-      <div className="text-xs muted">{recent.map((x) => x.i!.title).join(" · ")}</div>
-      <ul className="text-xs flex flex-col gap-1">
+      <div className="flex items-center justify-between gap-2">
+        <span className="text-xs muted min-w-0 truncate">{recent.map((x) => x.i!.title).join(" · ")}</span>
+        <button className="btn text-sm px-4 shrink-0" style={{ minHeight: 40 }} onClick={onFever}>🌡 Ateş ölçtüm</button>
+      </div>
+      {/* Uzun tıbbi metin katlı durur: ilk ekranda asıl kayıt düğmelerinin yerini yemesin */}
+      <button className="text-xs underline text-left muted" onClick={() => setOpen((v) => !v)} aria-expanded={open}>
+        {open ? "bilgileri gizle" : "ateş, şişlik, ne zaman hekime? — oku"}
+      </button>
+      {open && <ul className="text-xs flex flex-col gap-1">
         <li>• İlk 1-2 gün hafif ateş, huzursuzluk, aşı yerinde kızarıklık/şişlik/ağrı olabilir; aşı yerine soğuk uygulama yeter, ovma-ilaç sürme.</li>
         <li>• Ateş düşürücüyü yalnız hekimin önerdiği doz ve şekilde ver; aşıdan önce "koruyucu" ateş düşürücü verilmez.</li>
         <li>• Hekime başvur: {young ? <b>≥38 °C (3 aydan küçük)</b> : "≥38 °C ve genel durum bozuk"}, 48 saatten uzun ateş, sürekli/ tiz ağlama, emmeme, şişliğin büyümesi, döküntü.</li>
         {bcg && <li>• <b>BCG:</b> 2-6 hafta sonra aşı yerinde kızarıklık → küçük yara → 2-3 ayda iyileşip iz bırakır. Normaldir; sıkma, pansuman ve ilaç gerekmez.</li>}
-      </ul>
-      <div className="flex items-center justify-between">
-        <span className="text-[10px] muted">SB Aşı Portalı · AAP HealthyChildren</span>
-        <button className="btn text-sm px-4" style={{ minHeight: 40 }} onClick={onFever}>🌡 Ateş ölçtüm</button>
-      </div>
+      </ul>}
+      {open && <span className="text-[10px] muted">SB Aşı Portalı · AAP HealthyChildren</span>}
     </div>
   );
 }
